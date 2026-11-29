@@ -75,10 +75,15 @@ export async function commitAddFromFolder(paths: string[], groupId?: string): Pr
  */
 export async function startAddFromFolder(opts?: { groupId?: string }): Promise<void> {
   let root: string | null
-  let found
   try {
     root = await shellApi.selectDirectory(t('repos.addFromFolderPick'))
-    if (!root) return
+  } catch (err) {
+    useUIStore.getState().toast('error', err instanceof Error ? err.message : String(err))
+    return
+  }
+  if (!root) return
+  let found
+  try {
     found = await reposApi.discover(root)
   } catch (err) {
     useUIStore.getState().toast('error', err instanceof Error ? err.message : String(err))

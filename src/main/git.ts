@@ -657,17 +657,41 @@ function hasBinary(command: string): boolean {
   }
 }
 
+/**
+ * `repo/.git/worktrees`, even when `repoPath` is itself a linked worktree.
+ *
+ * A linked worktree's `.git` is a file, so joining `.git/worktrees` onto it
+ * never exists. The file's `gitdir:` names this worktree's admin directory,
+ * and `commondir` inside that names the main `.git`, which is where every
+ * linked worktree is registered.
+ */
+async function worktreesDir(repoPath: string): Promise<string | null> {
+  const dot = join(repoPath, '.git')
+  try {
+    if ((await stat(dot)).isDirectory()) return join(dot, 'worktrees')
+  } catch {
+    return null
+  }
+  try {
+    const text = await readFile(dot, 'utf-8')
+    const m = /^gitdir:[ \t]*(.+)$/m.exec(text)
+    if (!m) return null
+    const admin = resolvePath(repoPath, m[1].trim())
+    const commonRel = (await readFile(join(admin, 'commondir'), 'utf-8')).trim()
+    return join(resolvePath(admin, commonRel), 'worktrees')
+  } catch {
+    return null
+  }
+}
+
 /** The admin directory (`repo/.git/worktrees/<id>`) whose `gitdir` file points
  *  at this worktree. Used when the worktree's own `.git` file is a relative
  *  path left over from its previous location — `git worktree move` on git 2.43
  *  keeps that line instead of stamping an absolute path again, so resolving it
  *  from the new folder misses. */
 async function linkedWorktreeGitDir(repoPath: string, worktreePath: string): Promise<string | null> {
-  // The common dir, not `repoPath/.git`: repoPath may itself be a linked
-  // worktree (whose `.git` is a file) or a bare repository.
-  const common = (await runGit(repoPath, ['rev-parse', '--git-common-dir']).catch(() => '')).trim()
-  if (!common) return null
-  const base = join(resolvePath(repoPath, common), 'worktrees')
+  const base = await worktreesDir(repoPath)
+  if (!base) return null
   let names: string[]
   try {
     names = await readdir(base)

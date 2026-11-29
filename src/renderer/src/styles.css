@@ -16639,7 +16639,8 @@ mark.diff-find-hit.current { background: #ff9632; color: #10121a; }
 :root[dir='rtl'] .status-path,
 :root[dir='rtl'] .tree-name,
 :root[dir='rtl'] .fv-path,
-:root[dir='rtl'] .fv-dir {
+:root[dir='rtl'] .fv-dir,
+:root[dir='rtl'] .add-folder-path {
   direction: ltr;
   unicode-bidi: isolate;
 }
@@ -17774,12 +17775,7 @@ mark.diff-find-hit.current { background: #ff9632; color: #10121a; }
 .add-folder-row.added:hover { background: transparent; }
 .add-folder-id { display: flex; flex-direction: column; min-width: 0; }
 .add-folder-name { font-weight: 600; color: var(--text-0); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-/* A path reads left to right in every locale; isolate it so an RTL row
-   keeps its mirrored layout without reordering the slashes. */
-.add-folder-path {
-  font-size: 11px; color: var(--text-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-  direction: ltr; unicode-bidi: isolate;
-}
+.add-folder-path { font-size: 11px; color: var(--text-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .add-folder-note { font-size: 11px; color: var(--text-3); white-space: nowrap; }
 
 /* A saved tab whose folder has gone: Locate / Retry instead of the workspace. */

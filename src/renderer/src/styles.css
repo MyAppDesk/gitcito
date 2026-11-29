@@ -16639,7 +16639,8 @@ mark.diff-find-hit.current { background: #ff9632; color: #10121a; }
 :root[dir='rtl'] .status-path,
 :root[dir='rtl'] .tree-name,
 :root[dir='rtl'] .fv-path,
-:root[dir='rtl'] .fv-dir {
+:root[dir='rtl'] .fv-dir,
+:root[dir='rtl'] .add-folder-path {
   direction: ltr;
   unicode-bidi: isolate;
 }

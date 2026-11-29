@@ -93,23 +93,26 @@ describe('discoverRepos', () => {
     expect(await discoverRepos(file)).toEqual({ repos: [], error: 'not-directory' })
   })
 
-  it('reports a folder it cannot read, and still lists a readable sibling', async () => {
-    if (typeof process.getuid === 'function' && process.getuid() === 0) return
-    const root = mkdtempSync(join(tmpdir(), 'gitcito-scan-deny-'))
-    roots.push(root)
-    const locked = join(root, 'locked')
-    const open = join(root, 'open-repo')
-    mkdirSync(locked)
-    mkdirSync(join(open, '.git'), { recursive: true })
-    writeFileSync(join(open, '.git', 'HEAD'), 'ref: refs/heads/main\n')
-    chmodSync(locked, 0)
-    try {
-      expect(await discoverRepos(locked)).toEqual({ repos: [], error: 'denied' })
-      const result = await discoverRepos(root)
-      expect(result.error).toBeNull()
-      expect(result.repos.map((r) => r.path)).toEqual([open])
-    } finally {
-      chmodSync(locked, 0o700)
+  it.skipIf(process.platform === 'win32')(
+    'reports a folder it cannot read, and still lists a readable sibling',
+    async () => {
+      if (typeof process.getuid === 'function' && process.getuid() === 0) return
+      const root = mkdtempSync(join(tmpdir(), 'gitcito-scan-deny-'))
+      roots.push(root)
+      const locked = join(root, 'locked')
+      const open = join(root, 'open-repo')
+      mkdirSync(locked)
+      mkdirSync(join(open, '.git'), { recursive: true })
+      writeFileSync(join(open, '.git', 'HEAD'), 'ref: refs/heads/main\n')
+      chmodSync(locked, 0)
+      try {
+        expect(await discoverRepos(locked)).toEqual({ repos: [], error: 'denied' })
+        const result = await discoverRepos(root)
+        expect(result.error).toBeNull()
+        expect(result.repos.map((r) => r.path)).toEqual([open])
+      } finally {
+        chmodSync(locked, 0o700)
+      }
     }
-  })
+  )
 })

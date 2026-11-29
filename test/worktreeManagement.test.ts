@@ -82,6 +82,17 @@ describe('worktree management', () => {
     expect(existsSync(wt)).toBe(false)
   })
 
+  it('repairs the gitdir when the move is started from another linked worktree', async () => {
+    const home = join(dir, 'feat')
+    const other = join(dir, 'other')
+    const to = join(dir, 'nested', 'other')
+    await gitService.worktreeAdd(repo, home, 'feat', true)
+    await gitService.worktreeAdd(repo, other, 'other', true)
+    await gitService.worktreeMove(home, other, to)
+    expect(readFileSync(join(to, '.git'), 'utf8')).toMatch(/^gitdir: \.\./)
+    expect(git(to, 'rev-parse', '--abbrev-ref', 'HEAD')).toBe('other')
+  })
+
   it('moves a worktree and keeps its .git pointer relative', async () => {
     const from = join(dir, 'feat')
     const to = join(dir, 'moved', 'feat')

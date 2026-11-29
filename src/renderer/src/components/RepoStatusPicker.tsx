@@ -7,7 +7,13 @@ import { useUIStore } from '../stores/ui'
 import { openRepoSwitcherEntries, type RepoSwitcherEntry } from '../lib/repositoryMenu'
 import { repoDisplayName } from '../lib/repoAlias'
 import { useT } from '../i18n'
-import { confirmRemoveRepoFromGroup, repositoryMenuItems, requestCloseTab } from '../lib/repositoryMenuItems'
+import {
+  confirmRemoveRecentRepo,
+  confirmRemoveRepoFromGroup,
+  repositoryMenuItems,
+  requestCloseTab
+} from '../lib/repositoryMenuItems'
+import { recentNotOpen } from '../lib/recentRepos'
 
 interface PickerPosition {
   left: number
@@ -25,6 +31,7 @@ export function RepoStatusPicker({ repo }: { repo: RepoData }): React.JSX.Elemen
   const settings = useSettingsStore((s) => s.settings)
   const setActiveTab = useSettingsStore((s) => s.setActiveTab)
   const setGroupActiveRepo = useSettingsStore((s) => s.setGroupActiveRepo)
+  const openRepoTab = useSettingsStore((s) => s.openRepoTab)
   const aliases = settings.repoAliases
   const display = repoDisplayName(repo.path, aliases, repo.name)
 
@@ -86,6 +93,8 @@ export function RepoStatusPicker({ repo }: { repo: RepoData }): React.JSX.Elemen
   }
 
   const entries = openRepoSwitcherEntries(settings.tabs)
+  const recent =
+    settings.recentInRepoPicker === false ? [] : recentNotOpen(settings.recentRepos, entries.map((e) => e.path))
   const currentEntry =
     entries.find((e) => e.path === repo.path && e.tabId === settings.activeTabId) ??
     entries.find((e) => e.path === repo.path)
@@ -147,6 +156,33 @@ export function RepoStatusPicker({ repo }: { repo: RepoData }): React.JSX.Elemen
                   </div>
                 )
               })}
+              {recent.length > 0 && <div className="branch-picker-heading">{t('welcome.recent')}</div>}
+              {recent.map((r) => (
+                <button
+                  key={`recent:${r.path}`}
+                  type="button"
+                  className="branch-picker-item"
+                  role="option"
+                  aria-selected={false}
+                  title={r.path}
+                  onClick={() => {
+                    close()
+                    openRepoTab(r)
+                  }}
+                  onContextMenu={(event) => {
+                    event.preventDefault()
+                    event.stopPropagation()
+                    openContextMenu(
+                      event.clientX,
+                      event.clientY,
+                      repositoryMenuItems(r.path, () => confirmRemoveRecentRepo(r.path))
+                    )
+                  }}
+                >
+                  <span className="branch-picker-check" />
+                  <span className="branch-picker-name">{repoDisplayName(r.path, aliases, r.name)}</span>
+                </button>
+              ))}
             </div>
 
             <div className="branch-picker-separator" />

@@ -3858,6 +3858,8 @@ export const it: Dict = {
   'settings.importFailed': 'Importazione fallita',
   'settings.importKeptTokens': 'Il file importato contiene dei token — sono stati mantenuti. Controllali in Integrazioni.',
   'settings.recentCleared': 'Repository recenti azzerati',
+  'settings.recentInRepoPicker': 'Mostra i repository recenti nel menu dei repository',
+  'settings.recentInRepoPickerHint': 'Elenca i repository recenti non aperti sotto quelli aperti, così puoi aprirne uno senza passare dal launcher.',
   'settings.analyticsCleared': 'Statistiche azzerate',
   'settings.noCachedRepos': 'Nessun repository in cache',
   'settings.nCached': '{n} in cache',

@@ -3124,6 +3124,9 @@ export interface AppSettings {
   workspaces: Workspace[]
   activeWorkspaceId: string
   recentRepos: RepoRef[]
+  /** List recent repositories that are not open under the open ones in the
+   *  toolbar's repository dropdown. Absent means shown. */
+  recentInRepoPicker?: boolean
   /** Folders scanned for repositories by the Repositories page. */
   repoScanRoots: RepoScanRoot[]
   /** Starred repositories, by canonical path. Path-keyed for the same reason

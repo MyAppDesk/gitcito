@@ -3916,6 +3916,8 @@ export const en = {
   'settings.importFailed': 'Import failed',
   'settings.importKeptTokens': 'Imported file contains tokens — they have been kept. Review in Integrations.',
   'settings.recentCleared': 'Recent repositories cleared',
+  'settings.recentInRepoPicker': 'Show recent repositories in the repository dropdown',
+  'settings.recentInRepoPickerHint': 'Lists recent repositories that are not open below the open ones, so you can open one without the launcher.',
   'settings.analyticsCleared': 'Analytics cleared',
   'settings.noCachedRepos': 'No cached repositories',
   'settings.nCached': '{n} cached',

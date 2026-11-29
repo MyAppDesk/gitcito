@@ -3857,6 +3857,8 @@ export const fr: Dict = {
   'settings.importFailed': 'Échec de l’import',
   'settings.importKeptTokens': 'Le fichier importé contient des jetons — ils ont été conservés. Vérifiez dans Intégrations.',
   'settings.recentCleared': 'Dépôts récents effacés',
+  'settings.recentInRepoPicker': 'Afficher les dépôts récents dans le menu des dépôts',
+  'settings.recentInRepoPickerHint': 'Liste les dépôts récents non ouverts sous les dépôts ouverts, pour en ouvrir un sans passer par le lanceur.',
   'settings.analyticsCleared': 'Statistiques effacées',
   'settings.noCachedRepos': 'Aucun dépôt en cache',
   'settings.nCached': '{n} en cache',

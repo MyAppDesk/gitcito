@@ -3909,6 +3909,8 @@ export const zhCN: Dict = {
   'settings.importFailed': '导入失败',
   'settings.importKeptTokens': '导入的文件中含有令牌——它们已被保留。请到「集成」里检查。',
   'settings.recentCleared': '最近打开的仓库已清空',
+  'settings.recentInRepoPicker': '在仓库下拉菜单中显示最近的仓库',
+  'settings.recentInRepoPickerHint': '在已打开的仓库下方列出未打开的最近仓库，无需启动器即可打开。',
   'settings.analyticsCleared': '统计数据已清空',
   'settings.noCachedRepos': '没有缓存的仓库',
   'settings.nCached': '已缓存 {n} 个',

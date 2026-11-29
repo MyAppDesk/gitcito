@@ -3917,6 +3917,8 @@ export const de: Dict = {
   'settings.importFailed': 'Import fehlgeschlagen',
   'settings.importKeptTokens': 'Die importierte Datei enthält Tokens — sie wurden übernommen. Sieh sie unter Integrationen durch.',
   'settings.recentCleared': 'Liste der zuletzt genutzten Repositories geleert',
+  'settings.recentInRepoPicker': 'Zuletzt verwendete Repositories im Repository-Menü anzeigen',
+  'settings.recentInRepoPickerHint': 'Listet zuletzt verwendete, nicht geöffnete Repositories unter den geöffneten auf, damit du eines ohne den Launcher öffnen kannst.',
   'settings.analyticsCleared': 'Auswertung gelöscht',
   'settings.noCachedRepos': 'Keine zwischengespeicherten Repositories',
   'settings.nCached': '{n} zwischengespeichert',

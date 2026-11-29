@@ -3917,6 +3917,8 @@ export const nl: Dict = {
   'settings.importFailed': 'Importeren mislukt',
   'settings.importKeptTokens': 'Het geïmporteerde bestand bevat tokens — die zijn behouden. Controleer ze bij Integraties.',
   'settings.recentCleared': 'Recente repositories gewist',
+  'settings.recentInRepoPicker': 'Recente repositories tonen in het repositorymenu',
+  'settings.recentInRepoPickerHint': 'Toont recente repositories die niet open zijn onder de geopende, zodat je er een kunt openen zonder de launcher.',
   'settings.analyticsCleared': 'Statistieken gewist',
   'settings.noCachedRepos': 'Geen repositories in de cache',
   'settings.nCached': '{n} in de cache',

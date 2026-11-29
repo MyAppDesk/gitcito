@@ -3909,6 +3909,8 @@ export const uk: Dict = {
   'settings.importFailed': 'Імпорт не вдався',
   'settings.importKeptTokens': 'Імпортований файл містить токени — їх збережено. Перегляньте в розділі «Інтеграції».',
   'settings.recentCleared': 'Список нещодавніх репозиторіїв очищено',
+  'settings.recentInRepoPicker': 'Показувати нещодавні репозиторії в меню репозиторіїв',
+  'settings.recentInRepoPickerHint': 'Показує нещодавні невідкриті репозиторії під відкритими, щоб відкрити їх без лаунчера.',
   'settings.analyticsCleared': 'Аналітику очищено',
   'settings.noCachedRepos': 'Немає закешованих репозиторіїв',
   'settings.nCached': 'у кеші: {n}',

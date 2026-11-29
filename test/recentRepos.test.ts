@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { touchRecentRepos, touchRecentReposMany } from '../src/renderer/src/lib/recentRepos'
+import { recentNotOpen, touchRecentRepos, touchRecentReposMany } from '../src/renderer/src/lib/recentRepos'
 import type { RepoRef } from '../src/shared/types'
 
 const repo = (path: string, name = path.split('/').pop() ?? path): RepoRef => ({ path, name })
@@ -32,5 +32,16 @@ describe('touchRecentRepos', () => {
   it('puts the first of a batch at the front', () => {
     const next = touchRecentReposMany([repo('/old')], [repo('/one'), repo('/two')])
     expect(next.map((r) => r.path)).toEqual(['/one', '/two', '/old'])
+  })
+})
+
+describe('recentNotOpen', () => {
+  it('drops repositories open in a tab, matching by canonical path, and keeps the order', () => {
+    const recent = [repo('/a'), repo('/b/'), repo('/c'), repo('/d')]
+    expect(recentNotOpen(recent, ['/b', '/d']).map((r) => r.path)).toEqual(['/a', '/c'])
+  })
+
+  it('handles a missing list', () => {
+    expect(recentNotOpen(undefined, ['/a'])).toEqual([])
   })
 })

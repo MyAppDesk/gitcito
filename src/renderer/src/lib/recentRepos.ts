@@ -36,6 +36,13 @@ export function touchRecentRepos(list: RepoRef[] | undefined, repo: RepoRef): Re
   return [next, ...current.filter((r) => canonicalRepoPath(r.path) !== key)]
 }
 
+/** Recent entries that are not open in any tab, in recent order. Compared by
+ *  canonical path, so `/work/app/` is not listed beside an open `/work/app`. */
+export function recentNotOpen(recent: RepoRef[] | undefined, openPaths: string[]): RepoRef[] {
+  const open = new Set(openPaths.map(canonicalRepoPath))
+  return (recent ?? []).filter((r) => !open.has(canonicalRepoPath(r.path)))
+}
+
 /** Prepend several. The first of `repos` ends up most recent. */
 export function touchRecentReposMany(list: RepoRef[] | undefined, repos: RepoRef[]): RepoRef[] {
   let next = list ?? []

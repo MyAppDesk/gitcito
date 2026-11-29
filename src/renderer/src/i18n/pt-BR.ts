@@ -3918,6 +3918,8 @@ export const ptBR: Dict = {
   'settings.importFailed': 'A importação falhou',
   'settings.importKeptTokens': 'O arquivo importado tem tokens — eles foram mantidos. Confira em Integrações.',
   'settings.recentCleared': 'Repositórios recentes limpos',
+  'settings.recentInRepoPicker': 'Mostrar repositórios recentes no menu de repositórios',
+  'settings.recentInRepoPickerHint': 'Lista os repositórios recentes que não estão abertos abaixo dos abertos, para abrir um sem passar pelo lançador.',
   'settings.analyticsCleared': 'Métricas limpas',
   'settings.noCachedRepos': 'Nenhum repositório em cache',
   'settings.nCached': '{n} em cache',

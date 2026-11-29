@@ -3912,6 +3912,8 @@ export const ar: Dict = {
   'settings.importFailed': 'فشل الاستيراد',
   'settings.importKeptTokens': 'يحتوي الملف المستورد على رموز — وقد أُبقي عليها. راجعها في التكاملات.',
   'settings.recentCleared': 'مُسحت المستودعات الأخيرة',
+  'settings.recentInRepoPicker': 'إظهار المستودعات الأخيرة في قائمة المستودعات',
+  'settings.recentInRepoPickerHint': 'يعرض المستودعات الأخيرة غير المفتوحة أسفل المفتوحة، لتفتح أحدها دون المشغّل.',
   'settings.analyticsCleared': 'مُسحت التحليلات',
   'settings.noCachedRepos': 'لا توجد مستودعات مخزَّنة مؤقتًا',
   'settings.nCached': '{n} مخزَّنة مؤقتًا',

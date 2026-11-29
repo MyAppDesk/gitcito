@@ -3909,6 +3909,8 @@ export const pl: Dict = {
   'settings.importFailed': 'Import nieudany',
   'settings.importKeptTokens': 'Zaimportowany plik zawiera tokeny — zostały zachowane. Sprawdź je w Integracjach.',
   'settings.recentCleared': 'Wyczyszczono listę ostatnich repozytoriów',
+  'settings.recentInRepoPicker': 'Pokazuj ostatnie repozytoria w menu repozytoriów',
+  'settings.recentInRepoPickerHint': 'Wyświetla ostatnie, nieotwarte repozytoria pod otwartymi, aby otworzyć jedno bez launchera.',
   'settings.analyticsCleared': 'Analityka wyczyszczona',
   'settings.noCachedRepos': 'Brak repozytoriów w pamięci podręcznej',
   'settings.nCached': '{n} w pamięci podręcznej',

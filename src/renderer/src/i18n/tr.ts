@@ -3852,6 +3852,8 @@ export const tr: Dict = {
   'settings.importFailed': 'İçe aktarma başarısız',
   'settings.importKeptTokens': 'İçe aktarılan dosya belirteç içeriyor — korundular. Entegrasyonlar bölümünden gözden geçirin.',
   'settings.recentCleared': 'Son kullanılan depolar temizlendi',
+  'settings.recentInRepoPicker': 'Depo menüsünde son kullanılan depoları göster',
+  'settings.recentInRepoPickerHint': 'Açık olmayan son kullanılan depoları açık olanların altında listeler; böylece başlatıcıyı kullanmadan birini açabilirsin.',
   'settings.analyticsCleared': 'Analiz verileri temizlendi',
   'settings.noCachedRepos': 'Önbelleğe alınmış depo yok',
   'settings.nCached': '{n} önbellekte',

@@ -3849,6 +3849,8 @@ export const ja: Dict = {
   'settings.importFailed': 'インポートに失敗しました',
   'settings.importKeptTokens': 'インポートしたファイルにトークンが含まれていたため、そのまま保持しました。「連携」で確認してください。',
   'settings.recentCleared': '最近使ったリポジトリを消去しました',
+  'settings.recentInRepoPicker': 'リポジトリのドロップダウンに最近のリポジトリを表示',
+  'settings.recentInRepoPickerHint': '開いていない最近のリポジトリを、開いているものの下に表示します。ランチャーを使わずに開けます。',
   'settings.analyticsCleared': '分析データを消去しました',
   'settings.noCachedRepos': 'キャッシュされたリポジトリはありません',
   'settings.nCached': '{n} 件をキャッシュ',

@@ -3909,6 +3909,8 @@ export const ko: Dict = {
   'settings.importFailed': '가져오기에 실패했습니다',
   'settings.importKeptTokens': '가져온 파일에 토큰이 들어 있어 그대로 유지했습니다. 연동에서 확인하세요.',
   'settings.recentCleared': '최근 저장소 목록을 지웠습니다',
+  'settings.recentInRepoPicker': '저장소 드롭다운에 최근 저장소 표시',
+  'settings.recentInRepoPickerHint': '열려 있지 않은 최근 저장소를 열린 저장소 아래에 표시해 런처 없이 열 수 있습니다.',
   'settings.analyticsCleared': '분석 데이터를 지웠습니다',
   'settings.noCachedRepos': '캐시된 저장소 없음',
   'settings.nCached': '{n}개 캐시됨',

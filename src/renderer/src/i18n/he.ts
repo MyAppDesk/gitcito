@@ -3912,6 +3912,8 @@ export const he: Dict = {
   'settings.importFailed': 'הייבוא נכשל',
   'settings.importKeptTokens': 'הקובץ שיובא מכיל טוקנים — הם נשמרו. בדקו אותם באינטגרציות.',
   'settings.recentCleared': 'רשימת המאגרים האחרונים נוקתה',
+  'settings.recentInRepoPicker': 'הצגת מאגרים אחרונים בתפריט המאגרים',
+  'settings.recentInRepoPickerHint': 'מציג מאגרים אחרונים שאינם פתוחים מתחת לפתוחים, כדי לפתוח אחד בלי המשגר.',
   'settings.analyticsCleared': 'נתוני האנליטיקה נוקו',
   'settings.noCachedRepos': 'אין מאגרים במטמון',
   'settings.nCached': '{n} במטמון',

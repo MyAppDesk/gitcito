@@ -3912,6 +3912,8 @@ export const es: Dict = {
   'settings.importFailed': 'Falló la importación',
   'settings.importKeptTokens': 'El archivo importado contiene tokens — se han conservado. Revísalos en Integraciones.',
   'settings.recentCleared': 'Repositorios recientes borrados',
+  'settings.recentInRepoPicker': 'Mostrar repositorios recientes en el menú de repositorios',
+  'settings.recentInRepoPickerHint': 'Muestra los repositorios recientes que no están abiertos debajo de los abiertos, para abrir uno sin pasar por el lanzador.',
   'settings.analyticsCleared': 'Analíticas borradas',
   'settings.noCachedRepos': 'Sin repositorios en caché',
   'settings.nCached': '{n} en caché',

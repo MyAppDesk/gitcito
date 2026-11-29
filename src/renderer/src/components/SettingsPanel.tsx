@@ -4006,6 +4006,20 @@ function RepoDataSection(): React.JSX.Element {
         </button>
         <span className="settings-hint">{count === 0 ? t('settings.noCachedRepos') : interp(t('settings.nCached'), { n: count })}</span>
       </div>
+      <label className="settings-toggle-card" style={{ marginTop: 12 }}>
+        <input
+          type="checkbox"
+          checked={settings.recentInRepoPicker !== false}
+          onChange={(e) => update((s) => ({ ...s, recentInRepoPicker: e.target.checked }))}
+        />
+        <span className="settings-toggle-control" aria-hidden="true">
+          <span className="settings-toggle-thumb" />
+        </span>
+        <span className="settings-toggle-copy">
+          <strong>{t('settings.recentInRepoPicker')}</strong>
+          <span className="settings-hint">{t('settings.recentInRepoPickerHint')}</span>
+        </span>
+      </label>
     </div>
   )
 }

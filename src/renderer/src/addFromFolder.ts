@@ -74,10 +74,11 @@ export async function commitAddFromFolder(paths: string[], groupId?: string): Pr
  * user ticks. Cancelling the folder dialog or the list adds nothing.
  */
 export async function startAddFromFolder(opts?: { groupId?: string }): Promise<void> {
-  const root = await shellApi.selectDirectory(t('repos.addFromFolderPick'))
-  if (!root) return
+  let root: string | null
   let found
   try {
+    root = await shellApi.selectDirectory(t('repos.addFromFolderPick'))
+    if (!root) return
     found = await reposApi.discover(root)
   } catch (err) {
     useUIStore.getState().toast('error', err instanceof Error ? err.message : String(err))

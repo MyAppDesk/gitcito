@@ -663,7 +663,11 @@ function hasBinary(command: string): boolean {
  *  keeps that line instead of stamping an absolute path again, so resolving it
  *  from the new folder misses. */
 async function linkedWorktreeGitDir(repoPath: string, worktreePath: string): Promise<string | null> {
-  const base = join(repoPath, '.git', 'worktrees')
+  // The common dir, not `repoPath/.git`: repoPath may itself be a linked
+  // worktree (whose `.git` is a file) or a bare repository.
+  const common = (await runGit(repoPath, ['rev-parse', '--git-common-dir']).catch(() => '')).trim()
+  if (!common) return null
+  const base = join(resolvePath(repoPath, common), 'worktrees')
   let names: string[]
   try {
     names = await readdir(base)

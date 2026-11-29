@@ -93,7 +93,7 @@ describe('discoverRepos', () => {
     expect(await discoverRepos(file)).toEqual({ repos: [], error: 'not-directory' })
   })
 
-  it('reports a folder it cannot read, and still lists a readable sibling', async () => {
+  it.skipIf(process.platform === 'win32')('reports a folder it cannot read, and still lists a readable sibling', async () => {
     if (typeof process.getuid === 'function' && process.getuid() === 0) return
     const root = mkdtempSync(join(tmpdir(), 'gitcito-scan-deny-'))
     roots.push(root)

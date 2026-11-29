@@ -2470,6 +2470,20 @@ export const shots = [
     }
   },
   {
+    // Toolbar repository dropdown — recent repositories that are not open,
+    // listed under the open ones.
+    out: 'repo-dropdown-recent',
+    kind: 'group',
+    repos: ['octopus-merge', 'merge-conflict'],
+    recents: ['multi-remote', 'collaborators', 'reflog-recovery', 'tags-and-releases'],
+    themes: ['dark'],
+    drive: async (page) => {
+      await page.click('.repo-pill[aria-haspopup="listbox"]')
+      await page.waitForSelector('.repo-picker-popover')
+      await page.waitForTimeout(400)
+    }
+  },
+  {
     // Branch grouping — slash-separated prefixes folded into a tree.
     out: 'branch-grouping',
     repos: ['branch-grouping'],

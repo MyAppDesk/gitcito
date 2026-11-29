@@ -30,6 +30,8 @@ can be long, since the recent list has no cap, and the dropdown scrolls. Turn it
 off with **Show recent repositories in the repository dropdown** in Settings,
 next to **Clear recent repositories**.
 
+![The repository dropdown: the open repositories, then recent ones that are not open](../screenshots/repo-dropdown-recent.webp)
+
 ![Right-clicking a row in the toolbar's repository dropdown](../screenshots/repo-dropdown-context-menu.webp)
 
 ## What each action does

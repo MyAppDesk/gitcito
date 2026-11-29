@@ -18,6 +18,7 @@ import { useUIStore } from './stores/ui'
 import { useUpdatesStore } from './stores/updates'
 import { shellApi } from './infrastructure/api'
 import { chooseRepositories } from './openRepositories'
+import { startAddFromFolder } from './addFromFolder'
 import { openInEditor } from './lib/editorOpen'
 import { requestCloseTab } from './lib/repositoryMenuItems'
 import { repoChatAvailable, rightPanelToggleAction } from './lib/repoChatUI'
@@ -105,6 +106,9 @@ export function runAppCommand(id: string): boolean {
       return true
     case 'open-repository':
       openRepositoryDialog()
+      return true
+    case 'add-from-folder':
+      void startAddFromFolder()
       return true
     case 'clone':
       ui.openModal({ kind: 'clone', onClone: (repo) => useSettingsStore.getState().openRepoTab(repo) })

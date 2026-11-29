@@ -28,7 +28,7 @@ sekcja jest pełną odpowiedzią na własne pytanie, nie wycinkiem jednej listy.
 |---|---|
 | Otwarte repozytoria | Każda karta aktywnej przestrzeni roboczej w tej chwili |
 | Ulubione | Repozytoria z gwiazdką, we wszystkich przestrzeniach |
-| Ostatnie | Wszystko, co otwierałeś, najnowsze na górze. **Bez limitu**, w odróżnieniu od 8-elementowej listy w launcherze |
+| Ostatnie | Wszystko, co otwierałeś, najnowsze na górze. **Bez limitu**, w odróżnieniu od 20-elementowej listy w launcherze |
 | Jedna na zapisaną przestrzeń | Karty tej przestrzeni, żebyś mógł wskoczyć do innej, nie przełączając się najpierw |
 | Wszystkie repozytoria | Każde repozytorium, które rejestr zna, otwarte albo nie |
 

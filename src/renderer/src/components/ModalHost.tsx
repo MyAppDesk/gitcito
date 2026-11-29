@@ -75,6 +75,8 @@ import { CreateIssueModal } from './CreateIssueModal'
 import { RepoSettingsModal } from './RepoSettingsModal'
 import { BranchFieldPicker } from './BranchFieldPicker'
 import { useT, interp } from '../i18n'
+import { selectablePaths } from '../lib/addFromFolder'
+import { startAddFromFolder } from '../addFromFolder'
 import { defaultOptionIndex, isPickInput, normalizeOptions } from '../lib/launchInputs'
 import { AIAccountsNotice } from './AIAccountsNotice'
 
@@ -152,6 +154,73 @@ function ScanWorkspacesModal({
         </button>
         <button className="btn primary" disabled={picked.size === 0} onClick={confirm}>
           {t('repos.wsCreate')}
+        </button>
+      </div>
+    </>
+  )
+}
+
+function AddReposFromFolderModal({
+  spec
+}: {
+  spec: Extract<ModalSpec, { kind: 'add-repos-from-folder' }>
+}): React.JSX.Element {
+  const t = useT()
+  const closeModal = useUIStore((s) => s.closeModal)
+  const selectable = selectablePaths(spec.rows)
+  const [picked, setPicked] = useState<Set<string>>(() => new Set(selectable))
+
+  const toggle = (path: string): void => {
+    if (!selectable.includes(path)) return
+    setPicked((prev) => {
+      const next = new Set(prev)
+      if (next.has(path)) next.delete(path)
+      else next.add(path)
+      return next
+    })
+  }
+
+  const confirm = (): void => {
+    const paths = spec.rows.filter((row) => picked.has(row.path) && !row.alreadyAdded).map((row) => row.path)
+    closeModal()
+    if (paths.length) spec.onConfirm(paths)
+  }
+
+  return (
+    <>
+      <h3>{t('repos.addFromFolderTitle')}</h3>
+      <p className="modal-hint">{interp(t('repos.addFromFolderHint'), { root: spec.root })}</p>
+      <div className="add-folder-tools">
+        <button type="button" className="btn ghost small" onClick={() => setPicked(new Set(selectable))} disabled={selectable.length === 0}>
+          {t('repos.addFromFolderSelectAll')}
+        </button>
+        <button type="button" className="btn ghost small" onClick={() => setPicked(new Set())} disabled={picked.size === 0}>
+          {t('repos.addFromFolderSelectNone')}
+        </button>
+      </div>
+      <div className="add-folder-plan">
+        {spec.rows.map((row) => (
+          <label key={row.path} className={`add-folder-row${row.alreadyAdded ? ' added' : ''}`}>
+            <input
+              type="checkbox"
+              disabled={row.alreadyAdded}
+              checked={!row.alreadyAdded && picked.has(row.path)}
+              onChange={() => toggle(row.path)}
+            />
+            <span className="add-folder-id">
+              <span className="add-folder-name">{row.name}</span>
+              <span className="add-folder-path">{row.path}</span>
+            </span>
+            {row.alreadyAdded && <span className="add-folder-note">{t('repos.addFromFolderAlready')}</span>}
+          </label>
+        ))}
+      </div>
+      <div className="modal-actions">
+        <button className="btn ghost" onClick={closeModal}>
+          {t('common.cancel')}
+        </button>
+        <button className="btn primary" disabled={picked.size === 0} onClick={confirm}>
+          {interp(t('repos.addFromFolderAdd'), { n: picked.size })}
         </button>
       </div>
     </>
@@ -2079,6 +2148,7 @@ function LauncherModal({ spec }: { spec: Extract<ModalSpec, { kind: 'launcher' }
         onClone={cloneRepo}
         onCreate={createRepo}
         onCreateGroup={spec.groupId ? undefined : createGroup}
+        onAddFromFolder={() => void startAddFromFolder(spec.groupId ? { groupId: spec.groupId } : undefined)}
         onReorder={spec.groupId ? (from, to) => reorderReposInGroup(spec.groupId!, from, to) : undefined}
         items={items}
         listTitle={listTitle}
@@ -2180,7 +2250,7 @@ export function ModalHost(): React.JSX.Element {
               className={`modal ${
                 modal.kind === 'settings'
                   ? 'modal-wide modal-settings'
-                  : modal.kind === 'ai-config-wizard'
+                  : modal.kind === 'ai-config-wizard' || modal.kind === 'add-repos-from-folder'
                   ? 'modal-wide'
                   : modal.kind === 'interactive-rebase' ||
                       modal.kind === 'branch-compare' ||
@@ -2280,6 +2350,7 @@ export function ModalHost(): React.JSX.Element {
               {modal.kind === 'new-group' && <NewGroupModal spec={modal} />}
               {modal.kind === 'worktree-group' && <WorktreeGroupModal spec={modal} />}
               {modal.kind === 'scan-workspaces' && <ScanWorkspacesModal spec={modal} />}
+              {modal.kind === 'add-repos-from-folder' && <AddReposFromFolderModal spec={modal} />}
               {modal.kind === 'reflog' && <ReflogModal repoPath={modal.repoPath} />}
               {modal.kind === 'code-search' && <CodeSearchModal repoPath={modal.repoPath} query={modal.query} />}
               {modal.kind === 'stack' && <StackModal repoPath={modal.repoPath} />}

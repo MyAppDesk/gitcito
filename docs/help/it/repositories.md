@@ -29,7 +29,7 @@ unico elenco.
 |---|---|
 | Repository aperti | Ogni scheda dell'area di lavoro attiva in questo momento |
 | Preferiti | Repository con stella, in tutte le aree di lavoro |
-| Recenti | Tutto ciò che hai aperto, il più nuovo per primo. **Senza tetto**, a differenza dell'elenco da 8 voci del launcher |
+| Recenti | Tutto ciò che hai aperto, il più nuovo per primo. **Senza tetto**, a differenza dell'elenco da 20 voci del launcher |
 | Una per area di lavoro salvata | Le schede di quell'area, così puoi saltare in un'altra senza prima passare a quella |
 | Tutti i repository | Ogni repository che il registro conosce, aperto o no |
 

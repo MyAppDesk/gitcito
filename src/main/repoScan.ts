@@ -1,5 +1,6 @@
-import { join } from 'path'
-import { readdir } from 'fs/promises'
+import { basename, join } from 'path'
+import { readdir, stat } from 'fs/promises'
+import { ADD_FROM_FOLDER_DEPTH, type RepoDiscoverResult } from '../shared/types'
 import { gitDirOf } from './repoMeta'
 
 // Walking a developer's home directory naively means a million files. Three
@@ -40,4 +41,39 @@ async function walk(dir: string, depth: number, found: string[]): Promise<void> 
     if (name.startsWith('.') || SKIP.has(name)) continue
     await walk(join(dir, name), depth - 1, found)
   }
+}
+
+function discoverError(err: unknown): RepoDiscoverResult['error'] {
+  const code = (err as NodeJS.ErrnoException).code
+  if (code === 'EACCES' || code === 'EPERM') return 'denied'
+  return 'missing'
+}
+
+/**
+ * Repositories under `root` for the add-from-folder picker.
+ *
+ * Unlike `scanRoots`, this does not touch the registry: the user still has to
+ * choose which paths to keep. A folder that cannot be read is an error rather
+ * than an empty result, so "permission denied" is not reported as "no repos".
+ * Unreadable folders *inside* the tree are skipped, the same way a scan skips
+ * them — one locked directory must not hide the siblings that can be read.
+ */
+export async function discoverRepos(root: string, depth = ADD_FROM_FOLDER_DEPTH): Promise<RepoDiscoverResult> {
+  const limited = Math.min(MAX_SCAN_DEPTH, Math.max(0, depth))
+  try {
+    const info = await stat(root)
+    if (!info.isDirectory()) return { repos: [], error: 'not-directory' }
+  } catch (err) {
+    return { repos: [], error: discoverError(err) }
+  }
+  try {
+    await readdir(root)
+  } catch (err) {
+    return { repos: [], error: discoverError(err) }
+  }
+  const paths = await scanForRepos(root, limited)
+  const repos = paths
+    .map((path) => ({ path, name: basename(path) }))
+    .sort((a, b) => a.name.localeCompare(b.name) || a.path.localeCompare(b.path))
+  return { repos, error: null }
 }

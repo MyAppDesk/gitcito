@@ -1,8 +1,9 @@
 import { describe, it, expect, afterAll } from 'vitest'
-import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs'
+import { chmodSync, mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { scanForRepos } from '../src/main/repoScan'
+import { ADD_FROM_FOLDER_DEPTH } from '../src/shared/types'
+import { discoverRepos, scanForRepos } from '../src/main/repoScan'
 
 const roots: string[] = []
 
@@ -57,5 +58,58 @@ describe('scanForRepos', () => {
 
   it('returns nothing for a root that does not exist', async () => {
     expect(await scanForRepos('/definitely/not/here', 3)).toEqual([])
+  })
+})
+
+describe('discoverRepos', () => {
+  it('looks two levels down and sorts by folder name', async () => {
+    const root = tree()
+    const result = await discoverRepos(root)
+    expect(ADD_FROM_FOLDER_DEPTH).toBe(2)
+    expect(result.error).toBeNull()
+    expect(result.repos.map((r) => r.name)).toEqual(['alpha', 'beta', 'gamma'])
+    expect(result.repos.map((r) => r.path)).toEqual([
+      join(root, 'alpha'),
+      join(root, 'client', 'beta'),
+      join(root, 'client', 'gamma')
+    ])
+  })
+
+  it('reports an empty folder instead of inventing repositories', async () => {
+    const root = mkdtempSync(join(tmpdir(), 'gitcito-scan-empty-'))
+    roots.push(root)
+    expect(await discoverRepos(root)).toEqual({ repos: [], error: null })
+  })
+
+  it('reports a missing path and a file', async () => {
+    expect(await discoverRepos(join(tmpdir(), 'gitcito-scan-missing-nope'))).toEqual({
+      repos: [],
+      error: 'missing'
+    })
+    const file = join(mkdtempSync(join(tmpdir(), 'gitcito-scan-file-')), 'note.txt')
+    const parent = join(file, '..')
+    roots.push(parent)
+    writeFileSync(file, 'nope')
+    expect(await discoverRepos(file)).toEqual({ repos: [], error: 'not-directory' })
+  })
+
+  it('reports a folder it cannot read, and still lists a readable sibling', async () => {
+    if (typeof process.getuid === 'function' && process.getuid() === 0) return
+    const root = mkdtempSync(join(tmpdir(), 'gitcito-scan-deny-'))
+    roots.push(root)
+    const locked = join(root, 'locked')
+    const open = join(root, 'open-repo')
+    mkdirSync(locked)
+    mkdirSync(join(open, '.git'), { recursive: true })
+    writeFileSync(join(open, '.git', 'HEAD'), 'ref: refs/heads/main\n')
+    chmodSync(locked, 0)
+    try {
+      expect(await discoverRepos(locked)).toEqual({ repos: [], error: 'denied' })
+      const result = await discoverRepos(root)
+      expect(result.error).toBeNull()
+      expect(result.repos.map((r) => r.path)).toEqual([open])
+    } finally {
+      chmodSync(locked, 0o700)
+    }
   })
 })

@@ -35,6 +35,7 @@ import { gitApi, shellApi } from '../infrastructure/api'
 import { tabRepos, type RepoPulse } from '../../../shared/types'
 import { useT, interp, type TranslationKey } from '../i18n'
 import { openRepositoryDialog } from '../appCommands'
+import { startAddFromFolder } from '../addFromFolder'
 import { planWorkspaces } from '../lib/workspacePlan'
 
 /** Section headings live here as keys, not strings: a module-level constant
@@ -341,6 +342,9 @@ export function RepositoriesPage(): React.JSX.Element {
         <div className="repos-actions">
           <button className="repos-btn repos-btn-primary" title={t('repos.openFolderTitle')} onClick={openRepositoryDialog}>
             {t('repos.openFolder')}
+          </button>
+          <button className="repos-btn" title={t('repos.addFromFolderTitle')} onClick={() => void startAddFromFolder()}>
+            {t('repos.addFromFolder')}
           </button>
           <button
             className="repos-btn"

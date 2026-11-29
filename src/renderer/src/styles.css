@@ -17747,6 +17747,36 @@ mark.diff-find-hit.current { background: #ff9632; color: #10121a; }
 .ws-plan-count { font-size: 11.5px; color: var(--text-2); white-space: nowrap; }
 .ws-plan-note { font-size: 11px; color: var(--text-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
+/* ── Add repositories from a parent folder ── */
+.add-folder-tools { display: flex; gap: 8px; margin: 2px 0 8px; }
+.add-folder-plan {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  max-height: 320px;
+  overflow-y: auto;
+  border: 1px solid var(--border-soft);
+  border-radius: 8px;
+  padding: 4px;
+}
+.add-folder-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+.add-folder-row:hover { background: var(--bg-3); }
+.add-folder-row.added { opacity: 0.55; cursor: default; }
+.add-folder-row.added:hover { background: transparent; }
+.add-folder-id { display: flex; flex-direction: column; min-width: 0; }
+.add-folder-name { font-weight: 600; color: var(--text-0); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.add-folder-path { font-size: 11px; color: var(--text-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.add-folder-note { font-size: 11px; color: var(--text-3); white-space: nowrap; }
+
 /* A saved tab whose folder has gone: Locate / Retry instead of the workspace. */
 .missing-repository .welcome-card {
   max-width: 560px;

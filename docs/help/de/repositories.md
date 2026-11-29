@@ -29,7 +29,7 @@ einer einzigen Liste.
 |---|---|
 | Offene Repositories | Jeder Tab im aktiven Workspace gerade jetzt |
 | Favoriten | Markierte Repositories, über jeden Workspace hinweg |
-| Zuletzt geöffnet | Alles, was du geöffnet hast, das Neueste zuerst. **Ohne Obergrenze**, anders als die 8-Einträge-Liste im Launcher |
+| Zuletzt geöffnet | Alles, was du geöffnet hast, das Neueste zuerst. **Ohne Obergrenze**, anders als die 20-Einträge-Liste im Launcher |
 | Einer pro gespeichertem Workspace | Die Tabs dieses Workspace, damit du in einen anderen springen kannst, ohne zuerst dorthin zu wechseln |
 | Alle Repositories | Jedes Repository, das die Registry kennt, offen oder nicht |
 

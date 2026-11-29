@@ -28,7 +28,7 @@ só.
 |---|---|
 | Repositórios abertos | Cada aba do workspace ativo agora |
 | Favoritos | Repositórios com estrela, em todos os workspaces |
-| Recentes | Tudo que você abriu, o mais novo primeiro. **Sem teto**, ao contrário da lista de 8 entradas do launcher |
+| Recentes | Tudo que você abriu, o mais novo primeiro. **Sem teto**, ao contrário da lista de 20 entradas do launcher |
 | Uma por workspace salvo | As abas daquele workspace, para pular para outro sem trocar primeiro |
 | Todos os repositórios | Cada repositório que o registro conhece, aberto ou não |
 

@@ -228,6 +228,7 @@ const api = {
     remember: (repoPath: string): Promise<unknown> => ipcRenderer.invoke('repos:remember', repoPath),
     forget: (repoPath: string): Promise<unknown> => ipcRenderer.invoke('repos:forget', repoPath),
     scan: (rootList: unknown): Promise<unknown> => ipcRenderer.invoke('repos:scan', rootList),
+    discover: (root: string): Promise<unknown> => ipcRenderer.invoke('repos:discover', root),
     locate: (oldPath: string, newPath: string): Promise<unknown> =>
       ipcRenderer.invoke('repos:locate', oldPath, newPath),
     refresh: (paths: string[]): Promise<unknown> => ipcRenderer.invoke('repos:refresh', paths)

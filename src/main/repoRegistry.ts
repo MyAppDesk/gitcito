@@ -2,9 +2,15 @@ import { app, ipcMain } from 'electron'
 import { join, basename, isAbsolute } from 'path'
 import { readFile, writeFile, mkdir } from 'fs/promises'
 import { existsSync } from 'fs'
-import type { RegistryRepo, RepoScanResult, RepoScanRoot } from '../shared/types'
+import {
+  ADD_FROM_FOLDER_DEPTH,
+  type RegistryRepo,
+  type RepoDiscoverResult,
+  type RepoScanResult,
+  type RepoScanRoot
+} from '../shared/types'
 import { gitDirOf, readHeadBranch, readOriginOwner } from './repoMeta'
-import { scanForRepos } from './repoScan'
+import { discoverRepos, scanForRepos } from './repoScan'
 
 // Every repository Gitcito knows about, whether or not it is open. Kept in its
 // own file rather than in settings: it is a cache of what is on *this* disk,
@@ -198,11 +204,18 @@ export async function locateRepo(oldPath: string, newPath: string): Promise<Regi
   })
 }
 
+/** Search a folder the user just picked. Does not write the registry. */
+export async function discoverRepoFolder(root: string): Promise<RepoDiscoverResult> {
+  if (!isPlausibleRepoPath(root)) return { repos: [], error: 'missing' }
+  return discoverRepos(root.trim(), ADD_FROM_FOLDER_DEPTH)
+}
+
 export function registerRepoRegistryHandlers(): void {
   ipcMain.handle('repos:list', () => listRepos())
   ipcMain.handle('repos:remember', (_e, repoPath: string) => rememberRepo(repoPath))
   ipcMain.handle('repos:forget', (_e, repoPath: string) => forgetRepo(repoPath))
   ipcMain.handle('repos:scan', (_e, rootList: RepoScanRoot[]) => scanRoots(rootList))
+  ipcMain.handle('repos:discover', (_e, root: string) => discoverRepoFolder(root))
   ipcMain.handle('repos:locate', (_e, oldPath: string, newPath: string) => locateRepo(oldPath, newPath))
   ipcMain.handle('repos:refresh', (_e, paths: string[]) => refreshRepos(paths))
 }

@@ -26,7 +26,7 @@ sorusuna tam bir yanıttır, tek bir listenin dilimi değil.
 |---|---|
 | Açık depolar | Etkin çalışma alanındaki her sekme, şu anda |
 | Favoriler | Yıldızlı depolar, her çalışma alanında |
-| Son | Açtığınız her şey, en yenisi önce. **Tavansız**, başlatıcıdaki 8 girdilik listenin aksine |
+| Son | Açtığınız her şey, en yenisi önce. **Tavansız**, başlatıcıdaki 20 girdilik listenin aksine |
 | Kayıtlı her çalışma alanı için bir tane | O alanın sekmeleri, önce o alana geçmeden atlayabilmeniz için |
 | Tüm depolar | Kaydın bildiği her depo, açık olsun olmasın |
 

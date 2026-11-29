@@ -134,6 +134,30 @@ export const shots = [
     themes: ['light', 'dark']
   },
   {
+    out: 'add-from-folder',
+    repos: ['octopus-merge'],
+    themes: ['dark'],
+    // The folder chooser is a native dialog, so the still opens the list the
+    // chooser would have produced. Paths are a throwaway demo tree.
+    drive: async (page) => {
+      await page.evaluate(() => {
+        window.__shot.ui.getState().openModal({
+          kind: 'add-repos-from-folder',
+          root: '/demo/github',
+          rows: [
+            { path: '/demo/github/alpha', name: 'alpha', alreadyAdded: false },
+            { path: '/demo/github/beta', name: 'beta', alreadyAdded: false },
+            { path: '/demo/github/org/gamma', name: 'gamma', alreadyAdded: true },
+            { path: '/demo/github/zeta', name: 'zeta', alreadyAdded: false }
+          ],
+          onConfirm: () => {}
+        })
+      })
+      await page.waitForSelector('.add-folder-row', { timeout: 10000 })
+      await page.waitForTimeout(400)
+    }
+  },
+  {
     out: 'reset-to-commit',
     repos: ['octopus-merge'],
     themes: ['dark'],

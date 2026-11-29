@@ -19,6 +19,7 @@
 
 import { acceleratorFromCombo, type MenuSpec, type MenuSpecItem } from '../../../shared/menu'
 import type { TranslationKey } from '../i18n'
+import { RECENT_REPO_LIMIT } from './recentRepos'
 // Straight from the leaf module: `../i18n` pulls in the settings store, and the
 // menu builder is meant to stay importable without one.
 import { interp } from '../i18n/interp'
@@ -48,7 +49,7 @@ export interface MenuContext {
 }
 
 /** How many entries the "Open recent" submenu shows before it stops being a menu. */
-const RECENT_LIMIT = 10
+const RECENT_LIMIT = RECENT_REPO_LIMIT
 
 const SEP: MenuSpecItem = { type: 'separator' }
 
@@ -98,6 +99,7 @@ export function buildMenuSpec(ctx: MenuContext, t: (key: TranslationKey) => stri
     submenu: [
       bound('new-tab', t('sc.newTab'), 'mod+t'),
       bound('open-repository', t('sc.openRepository'), b['open-repository']),
+      { id: 'add-from-folder', label: t('menu.addFromFolder') },
       { id: 'clone', label: t('clone.title') },
       {
         label: t('menu.openRecent'),

@@ -2928,6 +2928,30 @@ export interface RepoScanResult {
   added: number
 }
 
+/**
+ * How far "Add from folder" looks below the folder the user picked.
+ *
+ * 1 would be only the immediate children (`github/repo`). 2 also finds one
+ * nested level (`github/org/repo`), which is as deep as a one-shot picker
+ * should go — a deeper tree is a scan folder, whose depth the user sets.
+ */
+export const ADD_FROM_FOLDER_DEPTH = 2
+
+/** Why a folder could not be searched. Null when the search itself ran. */
+export type RepoDiscoverError = 'denied' | 'missing' | 'not-directory'
+
+/** A repository found under a folder. Nothing here is written until the user confirms. */
+export interface DiscoveredRepoPath {
+  path: string
+  name: string
+}
+
+export interface RepoDiscoverResult {
+  repos: DiscoveredRepoPath[]
+  /** Set when the folder itself could not be searched. Nested unreadable folders are skipped. */
+  error: RepoDiscoverError | null
+}
+
 /** A collection of repositories shown under one collapsible chip. Repos not
  *  claimed by any folder in `folders` render at the group root. */
 export interface GroupTab extends TabBase {

@@ -68,7 +68,8 @@
       "reset-to-commit": "merging",
       "local-ci": "local-ci",
       "stack-submit": "stacks",
-      "scan-workspaces": "repositories"
+      "scan-workspaces": "repositories",
+      "add-repos-from-folder": "repositories"
     },
     "exempt": {
       "input": "Generic single-field prompt reused everywhere; not a feature.",
@@ -142,6 +143,7 @@
       "objects": "objects",
       "mission-control": "mission-control",
       "repositories": "repositories",
+      "add-from-folder": "repositories",
       "gitflow": "gitflow",
       "history-purge": "history-purge",
       "notifications": "hosting",

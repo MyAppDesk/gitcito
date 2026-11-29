@@ -5,6 +5,7 @@ import type { ReactNode } from 'react'
 import type { CiState, DivergedStrategy, KeychainReason, RepoRef, ResetStrategy } from '../../../shared/types'
 import type { WorktreeGroupPlan } from '../lib/worktrees'
 import type { WorkspaceCandidate } from '../lib/workspacePlan'
+import type { AddFromFolderRow } from '../lib/addFromFolder'
 import { touchMru } from '../lib/repoSwitcher'
 
 export type CiFilter = 'all' | CiState
@@ -206,6 +207,13 @@ export type ModalSpec =
       root: string
       candidates: WorkspaceCandidate[]
       onConfirm: (chosen: WorkspaceCandidate[]) => void
+    }
+  /** Tick which repositories found under a parent folder to remember. */
+  | {
+      kind: 'add-repos-from-folder'
+      root: string
+      rows: AddFromFolderRow[]
+      onConfirm: (paths: string[]) => void
     }
   | { kind: 'reflog'; repoPath: string }
   | { kind: 'code-search'; repoPath: string; query?: string }

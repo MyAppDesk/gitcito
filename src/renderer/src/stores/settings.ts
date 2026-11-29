@@ -39,7 +39,7 @@ import { useProfileAvatarsStore } from './profileAvatars'
 import { focusOpenRepo } from '../lib/tabLookup'
 import { planWorktreeGroup } from '../lib/worktrees'
 import { applyRepoAlias, canonicalRepoPath, migrateRepoAliases, repoDisplayName } from '../lib/repoAlias'
-import { RECENT_REPO_LIMIT, touchRecentRepos, touchRecentReposMany } from '../lib/recentRepos'
+import { touchRecentRepos, touchRecentReposMany } from '../lib/recentRepos'
 import { sortBookmarks } from '../lib/bookmarks'
 import { prRemoteIdentity } from '../lib/hosting'
 import { planAttach, planClose } from '../lib/tabPages'
@@ -463,9 +463,6 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
       )
     settings.workspaces = settings.workspaces.map((w) => ({ ...w, tabs: normalizeTabs(w.tabs ?? []) }))
     settings.tabs = normalizeTabs(settings.tabs)
-    if ((settings.recentRepos?.length ?? 0) > RECENT_REPO_LIMIT) {
-      settings.recentRepos = settings.recentRepos.slice(0, RECENT_REPO_LIMIT)
-    }
     settings.recentRepos = settings.recentRepos ?? []
     set({ settings: migrateRepoAliases(settings), loaded: true })
   },

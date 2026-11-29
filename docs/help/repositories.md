@@ -28,7 +28,7 @@ of a single list.
 |---|---|
 | Open repositories | Every tab in the active workspace right now |
 | Favourites | Starred repositories, across every workspace |
-| Recent | Everything you have opened, newest first — **uncapped**, unlike the 20-entry recent list in the launcher |
+| Recent | Everything the registry recorded you opening, newest first |
 | One per saved workspace | That workspace's tabs, so you can jump into a different workspace without switching to it first |
 | All repositories | Every repository the registry knows about, open or not |
 
@@ -250,7 +250,8 @@ you tick the ones to keep.
 ![Choosing which repositories inside a parent folder to add. Already added ones stay unticked](../screenshots/add-from-folder.webp)
 
 The same action is on the welcome screen, in a group's launcher, in the
-command palette, and under **File** on macOS.
+command palette, and under **File** on macOS. On the welcome screen and in a
+group's launcher the button is labelled **Add multiple**.
 
 | Control | What it does |
 |---|---|
@@ -277,12 +278,15 @@ The launcher's recent list and **File → Open recent** are the same list, store
 with the rest of your settings (`recentRepos` in the settings file). Closing a
 tab does not remove a repository from it, and quitting the app does not
 either. Opening a repository, switching to one that is already open, or adding
-one from a folder moves it to the front. The list keeps the **20** most recent
-paths and display names — no tokens and no file contents. **Clear recent
-repositories** in Settings empties it on purpose.
+one from a folder moves it to the front. The list has **no cap**: an entry
+stays until you remove it with its ✕ or clear the list. It holds paths and
+display names only — no tokens and no file contents. **File → Open recent**
+shows the 20 most recent, since a menu cannot scroll; the launcher scrolls
+through all of them. **Clear recent repositories** in Settings empties it on
+purpose.
 
 The **Recent** section on this page is a different list: every repository the
-registry has recorded you opening, with no cap. Forgetting a repository here
+registry has recorded you opening. Forgetting a repository here
 removes that row, not the folder on disk, and not the launcher list until you
 clear that separately.
 

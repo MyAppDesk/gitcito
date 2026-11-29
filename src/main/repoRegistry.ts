@@ -207,7 +207,9 @@ export async function locateRepo(oldPath: string, newPath: string): Promise<Regi
 /** Search a folder the user just picked. Does not write the registry. */
 export async function discoverRepoFolder(root: string): Promise<RepoDiscoverResult> {
   if (!isPlausibleRepoPath(root)) return { repos: [], error: 'missing' }
-  return discoverRepos(root.trim(), ADD_FROM_FOLDER_DEPTH)
+  // Not trimmed: a trailing space is a valid folder name, and trimming would
+  // search a different folder than the one picked.
+  return discoverRepos(root, ADD_FROM_FOLDER_DEPTH)
 }
 
 export function registerRepoRegistryHandlers(): void {

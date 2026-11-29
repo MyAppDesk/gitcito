@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { RECENT_REPO_LIMIT, touchRecentRepos, touchRecentReposMany } from '../src/renderer/src/lib/recentRepos'
+import { touchRecentRepos, touchRecentReposMany } from '../src/renderer/src/lib/recentRepos'
 import type { RepoRef } from '../src/shared/types'
 
 const repo = (path: string, name = path.split('/').pop() ?? path): RepoRef => ({ path, name })
@@ -20,12 +20,12 @@ describe('touchRecentRepos', () => {
     expect(next).toEqual([{ path: '/work/app/', name: 'Work app' }])
   })
 
-  it('caps the list and stores only a path and a name', () => {
-    const list = Array.from({ length: RECENT_REPO_LIMIT }, (_, i) => repo(`/r/${i}`))
+  it('keeps every entry, with no cap, and stores only a path and a name', () => {
+    const list = Array.from({ length: 50 }, (_, i) => repo(`/r/${i}`))
     const next = touchRecentRepos(list, repo('/fresh'))
-    expect(next).toHaveLength(RECENT_REPO_LIMIT)
+    expect(next).toHaveLength(51)
     expect(next[0]).toEqual({ path: '/fresh', name: 'fresh' })
-    expect(next.some((r) => r.path === '/r/19')).toBe(false)
+    expect(next.some((r) => r.path === '/r/49')).toBe(true)
     expect(Object.keys(next[0]).sort()).toEqual(['name', 'path'])
   })
 

@@ -181,8 +181,9 @@ export function LauncherPanel({
           <Plus size={14} /> Create
         </button>
         {onAddFromFolder && (
-          <button className="btn ghost" onClick={onAddFromFolder}>
-            <FolderGit2 size={14} /> {t('repos.addFromFolder')}
+          // The short label fits the four-button row; the full name stays as the tooltip.
+          <button className="btn ghost" title={t('repos.addFromFolder')} onClick={onAddFromFolder}>
+            <FolderGit2 size={14} /> {t('repos.addMultiple')}
           </button>
         )}
       </div>

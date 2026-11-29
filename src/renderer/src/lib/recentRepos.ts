@@ -2,15 +2,14 @@ import type { RepoRef } from '../../../shared/types'
 import { canonicalRepoName, canonicalRepoPath } from './repoAlias'
 
 /**
- * How many repositories the launcher, the welcome screen and File → Open recent
- * keep. The Repositories page has its own uncapped Recent section, fed by the
- * registry; this list is the short one a menu can still show.
+ * The recent list behind the launcher, the welcome screen and File → Open
+ * recent. Uncapped: a repository stays until the user removes it or clears the
+ * list. Only the native menu trims what it shows (see `appMenu.ts`).
  *
  * Stored on `settings.recentRepos`, which is written with the rest of the
  * settings file. It is not the open tabs, and closing a tab does not remove
  * an entry. Paths and display names only — never tokens or file contents.
  */
-export const RECENT_REPO_LIMIT = 20
 
 function asRecent(existing: RepoRef | undefined, repo: RepoRef): RepoRef {
   const path = existing?.path ?? repo.path
@@ -33,10 +32,8 @@ export function touchRecentRepos(list: RepoRef[] | undefined, repo: RepoRef): Re
   const key = canonicalRepoPath(repo.path)
   const existing = current.find((r) => canonicalRepoPath(r.path) === key)
   const next = asRecent(existing, repo)
-  if (current[0] && sameRecent(current[0], next)) {
-    return current.length <= RECENT_REPO_LIMIT ? current : current.slice(0, RECENT_REPO_LIMIT)
-  }
-  return [next, ...current.filter((r) => canonicalRepoPath(r.path) !== key)].slice(0, RECENT_REPO_LIMIT)
+  if (current[0] && sameRecent(current[0], next)) return current
+  return [next, ...current.filter((r) => canonicalRepoPath(r.path) !== key)]
 }
 
 /** Prepend several. The first of `repos` ends up most recent. */

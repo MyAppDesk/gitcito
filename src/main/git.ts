@@ -676,7 +676,9 @@ async function worktreesDir(repoPath: string): Promise<string | null> {
     const text = await readFile(dot, 'utf-8')
     const m = /^gitdir:[ \t]*(.+)$/m.exec(text)
     if (!m) return null
-    const admin = resolvePath(repoPath, m[1].trim())
+    // Against the real path: a symlinked repoPath would otherwise resolve `..`
+    // lexically to a sibling of the link instead of the folder git means.
+    const admin = resolvePath(await realpath(repoPath), m[1].trim())
     const commonRel = (await readFile(join(admin, 'commondir'), 'utf-8')).trim()
     return join(resolvePath(admin, commonRel), 'worktrees')
   } catch {

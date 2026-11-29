@@ -6822,6 +6822,11 @@ body.col-resizing .node-ava {
   justify-content: center;
 }
 
+/* A label that wraps must not squeeze its icon. */
+.launcher-actions .btn svg {
+  flex-shrink: 0;
+}
+
 .launcher-create-group {
   width: 100%;
   justify-content: center;

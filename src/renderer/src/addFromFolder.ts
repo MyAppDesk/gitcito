@@ -59,6 +59,15 @@ export async function commitAddFromFolder(paths: string[], groupId?: string): Pr
     }
   }
   if (latest) useReposStore.setState({ entries: latest })
+  // The group may have been closed, or its workspace switched away, while
+  // `remember` was pending: keep the repos in Recent and say so.
+  const groupGone =
+    !!groupId && !useSettingsStore.getState().settings.tabs.some((tab) => tab.id === groupId && tab.kind !== 'page')
+  if (groupGone) {
+    if (kept.length) useSettingsStore.getState().noteRecentRepos(kept)
+    useUIStore.getState().toast('info', t('repos.addFromFolderGroupGone'))
+    return
+  }
   if (groupId) {
     const add = useSettingsStore.getState().addRepoToGroup
     // Reverse so the first ticked row, not the last, ends up most recent.

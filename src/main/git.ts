@@ -657,6 +657,32 @@ function hasBinary(command: string): boolean {
   }
 }
 
+/** The admin directory (`repo/.git/worktrees/<id>`) whose `gitdir` file points
+ *  at this worktree. Used when the worktree's own `.git` file is a relative
+ *  path left over from its previous location — `git worktree move` on git 2.43
+ *  keeps that line instead of stamping an absolute path again, so resolving it
+ *  from the new folder misses. */
+async function linkedWorktreeGitDir(repoPath: string, worktreePath: string): Promise<string | null> {
+  const base = join(repoPath, '.git', 'worktrees')
+  let names: string[]
+  try {
+    names = await readdir(base)
+  } catch {
+    return null
+  }
+  const gitFile = await realpath(join(worktreePath, '.git')).catch(() => resolvePath(worktreePath, '.git'))
+  for (const name of names) {
+    try {
+      const pointer = (await readFile(join(base, name, 'gitdir'), 'utf-8')).trim()
+      const abs = await realpath(pointer).catch(() => resolvePath(pointer))
+      if (abs === gitFile) return join(base, name)
+    } catch {
+      /* a half-removed worktree entry */
+    }
+  }
+  return null
+}
+
 /** Rewrite a fresh worktree's `.git` file so its `gitdir:` line is relative
  *  to the worktree root. `git worktree add` stamps the absolute drive-letter
  *  path (`gitdir: E:/repo/.git/worktrees/x`), which shells that don't speak
@@ -665,7 +691,7 @@ function hasBinary(command: string): boolean {
  *  platform, so the tree works from Windows and WSL alike. The reverse
  *  `gitdir` file inside the metadata dir stays absolute: git resolves it
  *  against the process cwd, so relativising it would break `worktree list`. */
-async function makeWorktreeGitfilePortable(worktreePath: string): Promise<void> {
+async function makeWorktreeGitfilePortable(worktreePath: string, repoPath?: string): Promise<void> {
   try {
     const gitFile = join(worktreePath, '.git')
     const text = await readFile(gitFile, 'utf-8')
@@ -674,7 +700,13 @@ async function makeWorktreeGitfilePortable(worktreePath: string): Promise<void> 
     // Git stamps the realpath, so relativise from the realpath too: through a
     // symlink (macOS /var → /private/var) the hops would otherwise miss by one.
     const root = await realpath(worktreePath)
-    const gitDir = await realpath(resolvePath(root, m[1].trim()))
+    let gitDir: string | null
+    try {
+      gitDir = await realpath(resolvePath(root, m[1].trim()))
+    } catch {
+      gitDir = repoPath ? await linkedWorktreeGitDir(repoPath, worktreePath) : null
+    }
+    if (!gitDir) return
     const rel = relative(root, gitDir).split(sep).join('/')
     if (!rel || isAbsolute(rel)) return // cross-drive or unresolved — keep git's
     await writeFile(gitFile, `gitdir: ${rel}\n`)
@@ -6930,7 +6962,7 @@ export const gitService = {
       args.push(path, branch)
     }
     await gitFor(repoPath).raw(args)
-    await makeWorktreeGitfilePortable(target)
+    await makeWorktreeGitfilePortable(target, repoPath)
     // One settings read for both opt-ins — readSettings touches disk each
     // call and this sits on the create path the user is waiting on.
     const settings = await readSettings()
@@ -7025,8 +7057,9 @@ export const gitService = {
     // git renames the folder but will not create the parent it lands in.
     await mkdir(dirname(target), { recursive: true })
     await runGit(repoPath, ['worktree', 'move', from, target])
-    // `move` rewrites the `.git` file with an absolute path again.
-    await makeWorktreeGitfilePortable(target)
+    // Newer git keeps a relative gitdir from the old location, which is then
+    // one directory short. Rewrite it from the admin dir the main repo still has.
+    await makeWorktreeGitfilePortable(target, repoPath)
   },
 
   /**
@@ -7037,7 +7070,7 @@ export const gitService = {
     const target = isAbsolute(newPath) ? newPath : resolvePath(repoPath, newPath)
     if (!existsSync(join(target, '.git'))) throw new Error(`Not a worktree folder: ${newPath}`)
     await runGit(repoPath, ['worktree', 'repair', target])
-    await makeWorktreeGitfilePortable(target)
+    await makeWorktreeGitfilePortable(target, repoPath)
   },
 
   // ─── Submodules ──────────────────────────────────────────────────────────

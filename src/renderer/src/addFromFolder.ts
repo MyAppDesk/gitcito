@@ -5,6 +5,7 @@ import { useSettingsStore } from './stores/settings'
 import { useReposStore } from './stores/repos'
 import { classifyDiscovered, type AddFromFolderRow } from './lib/addFromFolder'
 import { folderName } from './lib/repositoryPick'
+import { repoDisplayName } from './lib/repoAlias'
 import { t, interp } from './i18n'
 
 /** Paths that count as already added for this invocation. */
@@ -46,7 +47,9 @@ function toastAdded(added: number, failed: number, name: string): void {
 /** Remember the chosen repositories and surface them on the recent list. */
 export async function commitAddFromFolder(paths: string[], groupId?: string): Promise<void> {
   if (paths.length === 0) return
-  const refs: RepoRef[] = paths.map((path) => ({ path, name: folderName(path) }))
+  // Aliased name, like openRepoTab stores, so Recent does not show the bare folder.
+  const aliases = useSettingsStore.getState().settings.repoAliases
+  const refs: RepoRef[] = paths.map((path) => ({ path, name: repoDisplayName(path, aliases, folderName(path)) }))
   const kept: RepoRef[] = []
   let failed = 0
   let latest: Awaited<ReturnType<typeof reposApi.remember>> | null = null

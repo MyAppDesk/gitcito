@@ -4296,6 +4296,7 @@ export const nl: Dict = {
   'repos.addFromFolderFailed': 'Die repositories konden niet worden toegevoegd.',
   'repos.addFromFolderPartial': '{added} toegevoegd. {failed} konden niet worden toegevoegd.',
   'repos.addFromFolderGroupGone': 'De groep is gesloten, dus de repositories zijn in plaats daarvan aan Recent toegevoegd.',
+  'repos.addFromFolderGroupGonePartial': 'De groep is gesloten, dus {added} zijn aan Recent toegevoegd. {failed} konden niet worden toegevoegd.',
   'repos.scanning': 'Scannen…',
   'repos.sectionOpen': 'Open repositories',
   'repos.sectionFavourites': 'Favorieten',

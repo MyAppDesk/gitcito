@@ -4288,6 +4288,7 @@ export const ru: Dict = {
   'repos.addFromFolderFailed': 'Не удалось добавить эти репозитории.',
   'repos.addFromFolderPartial': 'Добавлено: {added}. Не удалось добавить: {failed}.',
   'repos.addFromFolderGroupGone': 'Группа закрыта, поэтому репозитории добавлены в недавние.',
+  'repos.addFromFolderGroupGonePartial': 'Группа закрыта, поэтому добавлено в недавние: {added}. Не удалось добавить: {failed}.',
   'repos.scanning': 'Сканирование…',
   'repos.sectionOpen': 'Открытые репозитории',
   'repos.sectionFavourites': 'Избранное',

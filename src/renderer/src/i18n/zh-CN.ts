@@ -4288,6 +4288,7 @@ export const zhCN: Dict = {
   'repos.addFromFolderFailed': '无法添加这些仓库。',
   'repos.addFromFolderPartial': '已添加 {added} 个。有 {failed} 个未能添加。',
   'repos.addFromFolderGroupGone': '该分组已关闭，因此仓库已改为添加到最近列表。',
+  'repos.addFromFolderGroupGonePartial': '该分组已关闭，因此已将 {added} 个添加到最近列表。有 {failed} 个未能添加。',
   'repos.scanning': '正在扫描…',
   'repos.sectionOpen': '已打开的仓库',
   'repos.sectionFavourites': '收藏',

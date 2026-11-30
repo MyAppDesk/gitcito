@@ -668,7 +668,9 @@ function hasBinary(command: string): boolean {
 async function worktreesDir(repoPath: string): Promise<string | null> {
   const dot = join(repoPath, '.git')
   try {
-    if ((await stat(dot)).isDirectory()) return join(dot, 'worktrees')
+    // Real path here too, so a fallback pointer never runs through a symlink
+    // that could be removed later.
+    if ((await stat(dot)).isDirectory()) return join(await realpath(dot), 'worktrees')
   } catch {
     return null
   }

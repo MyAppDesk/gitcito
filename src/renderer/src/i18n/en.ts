@@ -4295,6 +4295,7 @@ export const en = {
   'repos.addFromFolderFailed': 'Could not add those repositories.',
   'repos.addFromFolderPartial': 'Added {added}. Could not add {failed}.',
   'repos.addFromFolderGroupGone': 'The group was closed, so the repositories were added to Recent instead.',
+  'repos.addFromFolderGroupGonePartial': 'The group was closed, so {added} were added to Recent instead. Could not add {failed}.',
   'repos.scanning': 'Scanning…',
   'repos.sectionOpen': 'Open repositories',
   'repos.sectionFavourites': 'Favourites',

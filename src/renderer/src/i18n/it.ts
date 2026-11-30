@@ -4237,6 +4237,7 @@ export const it: Dict = {
   'repos.addFromFolderFailed': 'Impossibile aggiungere quei repository.',
   'repos.addFromFolderPartial': 'Aggiunti {added}. Impossibile aggiungere {failed}.',
   'repos.addFromFolderGroupGone': 'Il gruppo è stato chiuso, quindi i repository sono stati aggiunti ai recenti.',
+  'repos.addFromFolderGroupGonePartial': 'Il gruppo è stato chiuso, quindi {added} sono stati aggiunti ai recenti. Impossibile aggiungere {failed}.',
   'repos.scanning': 'Scansione…',
   'repos.sectionOpen': 'Repository aperti',
   'repos.sectionFavourites': 'Preferiti',

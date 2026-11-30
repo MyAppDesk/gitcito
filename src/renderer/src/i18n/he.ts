@@ -4291,6 +4291,7 @@ export const he: Dict = {
   'repos.addFromFolderFailed': 'לא ניתן להוסיף את המאגרים האלה.',
   'repos.addFromFolderPartial': 'נוספו {added}. לא ניתן להוסיף {failed}.',
   'repos.addFromFolderGroupGone': 'הקבוצה נסגרה, ולכן המאגרים נוספו לאחרונים במקום זאת.',
+  'repos.addFromFolderGroupGonePartial': 'הקבוצה נסגרה, ולכן {added} נוספו לאחרונים במקום זאת. לא ניתן להוסיף {failed}.',
   'repos.scanning': 'סורק…',
   'repos.sectionOpen': 'מאגרים פתוחים',
   'repos.sectionFavourites': 'מועדפים',

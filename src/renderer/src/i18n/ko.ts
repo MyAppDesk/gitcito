@@ -4288,6 +4288,7 @@ export const ko: Dict = {
   'repos.addFromFolderFailed': '그 저장소들을 추가하지 못했습니다.',
   'repos.addFromFolderPartial': '{added}개를 추가했습니다. {failed}개는 추가하지 못했습니다.',
   'repos.addFromFolderGroupGone': '그룹이 닫혀서 저장소를 최근 항목에 대신 추가했습니다.',
+  'repos.addFromFolderGroupGonePartial': '그룹이 닫혀서 {added}개를 최근 항목에 대신 추가했습니다. {failed}개는 추가하지 못했습니다.',
   'repos.scanning': '검색 중…',
   'repos.sectionOpen': '열린 저장소',
   'repos.sectionFavourites': '즐겨찾기',

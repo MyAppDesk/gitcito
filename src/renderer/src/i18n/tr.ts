@@ -4231,6 +4231,7 @@ export const tr: Dict = {
   'repos.addFromFolderFailed': 'Bu depolar eklenemedi.',
   'repos.addFromFolderPartial': '{added} eklendi. {failed} eklenemedi.',
   'repos.addFromFolderGroupGone': 'Grup kapatıldığı için depolar bunun yerine Son kullanılanlara eklendi.',
+  'repos.addFromFolderGroupGonePartial': 'Grup kapatıldığı için {added} depo Son kullanılanlara eklendi. {failed} eklenemedi.',
   'repos.scanning': 'Taranıyor…',
   'repos.sectionOpen': 'Açık depolar',
   'repos.sectionFavourites': 'Favoriler',

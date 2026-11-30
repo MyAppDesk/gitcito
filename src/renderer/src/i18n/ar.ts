@@ -4291,6 +4291,7 @@ export const ar: Dict = {
   'repos.addFromFolderFailed': 'تعذرت إضافة هذه المستودعات.',
   'repos.addFromFolderPartial': 'أُضيف {added}. تعذرت إضافة {failed}.',
   'repos.addFromFolderGroupGone': 'أُغلقت المجموعة، لذا أُضيفت المستودعات إلى الأخيرة بدلًا منها.',
+  'repos.addFromFolderGroupGonePartial': 'أُغلقت المجموعة، لذا أُضيف {added} إلى الأخيرة بدلًا منها. تعذرت إضافة {failed}.',
   'repos.scanning': 'جارٍ الفحص…',
   'repos.sectionOpen': 'المستودعات المفتوحة',
   'repos.sectionFavourites': 'المفضلة',

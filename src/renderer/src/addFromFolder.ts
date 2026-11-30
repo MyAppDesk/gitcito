@@ -64,8 +64,20 @@ export async function commitAddFromFolder(paths: string[], groupId?: string): Pr
   const groupGone =
     !!groupId && !useSettingsStore.getState().settings.tabs.some((tab) => tab.id === groupId && tab.kind !== 'page')
   if (groupGone) {
-    if (kept.length) useSettingsStore.getState().noteRecentRepos(kept)
-    useUIStore.getState().toast('info', t('repos.addFromFolderGroupGone'))
+    // Nothing was kept: the plain failure toast, not a Recent message.
+    if (kept.length === 0) {
+      toastAdded(0, failed, '')
+      return
+    }
+    useSettingsStore.getState().noteRecentRepos(kept)
+    useUIStore
+      .getState()
+      .toast(
+        'info',
+        failed > 0
+          ? interp(t('repos.addFromFolderGroupGonePartial'), { added: kept.length, failed })
+          : t('repos.addFromFolderGroupGone')
+      )
     return
   }
   if (groupId) {

@@ -4228,6 +4228,7 @@ export const ja: Dict = {
   'repos.addFromFolderFailed': 'それらのリポジトリを追加できませんでした。',
   'repos.addFromFolderPartial': '{added} 件を追加しました。{failed} 件は追加できませんでした。',
   'repos.addFromFolderGroupGone': 'グループが閉じられたため、リポジトリは最近の項目に追加されました。',
+  'repos.addFromFolderGroupGonePartial': 'グループが閉じられたため、{added} 件を最近の項目に追加しました。{failed} 件は追加できませんでした。',
   'repos.scanning': 'スキャン中…',
   'repos.sectionOpen': '開いているリポジトリ',
   'repos.sectionFavourites': 'お気に入り',

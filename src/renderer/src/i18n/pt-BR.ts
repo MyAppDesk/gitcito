@@ -4297,6 +4297,7 @@ export const ptBR: Dict = {
   'repos.addFromFolderFailed': 'Não foi possível adicionar esses repositórios.',
   'repos.addFromFolderPartial': '{added} adicionados. Não foi possível adicionar {failed}.',
   'repos.addFromFolderGroupGone': 'O grupo foi fechado, então os repositórios foram adicionados aos recentes.',
+  'repos.addFromFolderGroupGonePartial': 'O grupo foi fechado, então {added} foram adicionados aos recentes. Não foi possível adicionar {failed}.',
   'repos.scanning': 'Varrendo…',
   'repos.sectionOpen': 'Repositórios abertos',
   'repos.sectionFavourites': 'Favoritos',

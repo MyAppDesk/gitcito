@@ -4288,6 +4288,7 @@ export const uk: Dict = {
   'repos.addFromFolderFailed': 'Не вдалося додати ці репозиторії.',
   'repos.addFromFolderPartial': 'Додано: {added}. Не вдалося додати: {failed}.',
   'repos.addFromFolderGroupGone': 'Групу закрито, тому репозиторії додано до нещодавніх.',
+  'repos.addFromFolderGroupGonePartial': 'Групу закрито, тому додано до нещодавніх: {added}. Не вдалося додати: {failed}.',
   'repos.scanning': 'Сканування…',
   'repos.sectionOpen': 'Відкриті репозиторії',
   'repos.sectionFavourites': 'Улюблене',

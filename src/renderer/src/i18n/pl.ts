@@ -4288,6 +4288,7 @@ export const pl: Dict = {
   'repos.addFromFolderFailed': 'Nie udało się dodać tych repozytoriów.',
   'repos.addFromFolderPartial': 'Dodano {added}. Nie udało się dodać {failed}.',
   'repos.addFromFolderGroupGone': 'Grupa została zamknięta, więc repozytoria dodano do ostatnich.',
+  'repos.addFromFolderGroupGonePartial': 'Grupa została zamknięta, więc dodano do ostatnich: {added}. Nie udało się dodać: {failed}.',
   'repos.scanning': 'Skanowanie…',
   'repos.sectionOpen': 'Otwarte repozytoria',
   'repos.sectionFavourites': 'Ulubione',

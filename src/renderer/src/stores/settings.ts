@@ -788,18 +788,19 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
   },
 
   addRepoToGroup: (tabId, repo) => {
+    // Canonical, like focusOpenRepo: `/work/app/` and `/work/app` are one repo.
+    const key = canonicalRepoPath(repo.path)
+    const same = (r: RepoRef): boolean => canonicalRepoPath(r.path) === key
     get().update((s) => {
       // Already open in another tab or group: don't list it twice, show it.
-      const elsewhere = s.tabs.find(
-        (t) => t.id !== tabId && t.kind !== 'page' && t.repos.some((r) => r.path === repo.path)
-      )
+      const elsewhere = s.tabs.find((t) => t.id !== tabId && t.kind !== 'page' && t.repos.some(same))
       if (elsewhere) return { ...s, ...focusOpenRepo(s.tabs, repo.path) }
       const named = { ...repo, name: repoDisplayName(repo.path, s.repoAliases, repo.name) }
       return {
         ...s,
         recentRepos: touchRecentRepos(s.recentRepos, named),
         tabs: s.tabs.map((t) =>
-          t.id === tabId && t.kind !== 'page' && !t.repos.some((r) => r.path === repo.path)
+          t.id === tabId && t.kind !== 'page' && !t.repos.some(same)
             ? { ...t, repos: [...t.repos, named], activeRepoPath: t.activeRepoPath ?? named.path }
             : t
         )

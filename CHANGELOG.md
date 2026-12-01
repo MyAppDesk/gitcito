@@ -1,5 +1,26 @@
 
 
+## [4.28.0](https://github.com/MyAppDesk/gitcito/compare/v4.27.0...v4.28.0) (2026-12-01)
+
+
+### Features
+
+* add repositories from a parent folder and keep recent repos ([0bab552](https://github.com/MyAppDesk/gitcito/commit/0bab552a71e97388256b133383ac4a6cdbbdfd2e))
+* list recent repositories in the repository dropdown ([c90b034](https://github.com/MyAppDesk/gitcito/commit/c90b03481c58325e0960271616d9c88c55fbb3f5))
+
+
+### Bug Fixes
+
+* address review notes on folder add and worktree move ([c9c4a31](https://github.com/MyAppDesk/gitcito/commit/c9c4a31186cdfbed94ef906e8e0804eaee82d34b))
+* address review notes on worktree paths, group-gone toast, group dedupe ([099ccbd](https://github.com/MyAppDesk/gitcito/commit/099ccbdcb0ff956742a55e8c3f8f93b377c14c65))
+* address review notes, shorten the launcher button, keep every recent repo ([0e725ee](https://github.com/MyAppDesk/gitcito/commit/0e725ee25a58ae523b007ceee0ebd9504321062f))
+* keep a moved worktree's relative gitdir valid ([2b659dd](https://github.com/MyAppDesk/gitcito/commit/2b659ddbe94d6721e7522cb5bad41b6a152bd3f3))
+* keep AI keys off plaintext http, and private details out of issue reports ([#144](https://github.com/MyAppDesk/gitcito/issues/144)) ([67cd421](https://github.com/MyAppDesk/gitcito/commit/67cd4212c9a87b84bafff3c38c962d31ca4d857f))
+* keep repository aliases when adding from a folder to Recent ([0db2b0c](https://github.com/MyAppDesk/gitcito/commit/0db2b0c74dbce5b3025132961cff847e548af090))
+* keep the close button and tab icon readable on a crowded strip ([c353587](https://github.com/MyAppDesk/gitcito/commit/c3535879bdecdd944072ce5dab3ed31a69a5a37f))
+* pin the close button to a short tab's right edge ([60be81b](https://github.com/MyAppDesk/gitcito/commit/60be81b44dda15029df27da3c13d0545d4daba1e))
+* verify a moved worktree's gitdir back-pointer before trusting it ([8625709](https://github.com/MyAppDesk/gitcito/commit/862570940658f60ca350dd18fe500601ba9508c4))
+
 ## [4.27.0](https://github.com/MyAppDesk/gitcito/compare/v4.26.0...v4.27.0) (2026-11-21)
 
 

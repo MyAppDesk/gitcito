@@ -22,4 +22,32 @@ describe('styles.css', () => {
     }
     expect(depth, 'a block is never closed').toBe(0)
   })
+
+  /**
+   * The squeezed-tab contract, pinned rule by rule. Two regressions live here:
+   * flex shrink spreads across every item of a tab in proportion to its width,
+   * so an unprotected 13px icon and the hover ✕ were crushed down right along
+   * with the name; and fit mode's floor has to leave room for a run of text
+   * once the ✕ slides open, or a crowded strip shows tabs that are all icon
+   * and no label. Changing the numbers is fine — change them deliberately,
+   * with the reasoning above in mind, not by accident.
+   */
+  it('protects fixed-size tab parts and keeps a squeezed tab readable', () => {
+    const css = readFileSync(join(__dirname, '../src/renderer/src/styles.css'), 'utf8')
+      .replace(/\/\*[\s\S]*?\*\//g, '')
+    // Fit mode's floor must hold the padding, the icon, the hover-open ✕ and
+    // still leave a run of text — 84px fit the fixed parts and a letter or two.
+    expect(css).toMatch(/\.tabs\.fit \.tab\s*\{[^}]*min-width: 110px/)
+    // A group's chips keep the tighter floor: the group scrolls them, so they
+    // only need the icon, the ✕ and a few letters.
+    expect(css).toMatch(/\.tabs\.fit \.tab\.in-group\s*\{[^}]*min-width: 84px/)
+    // The icon, the ✕ and the group's hover buttons never join a squeeze;
+    // the name is the only part that gives. All three must stay in this rule.
+    expect(css).toMatch(/\.tab > svg,[^{}]*\.tab-close,[^{}]*\.tab-group-sync\s*\{[^}]*flex: none/)
+    // Fixed mode promises no tab changes width — groups, folders and the +
+    // button included — so none of them may be left shrinkable.
+    expect(css).toMatch(/\.tab-group-wrap\s*\{[^}]*flex: none/)
+    expect(css).toMatch(/\.tab-folder\s*\{[^}]*flex: none/)
+    expect(css).toMatch(/\.tab-add\s*\{[^}]*flex: none/)
+  })
 })

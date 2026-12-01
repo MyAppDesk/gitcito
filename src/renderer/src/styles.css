@@ -251,17 +251,36 @@ textarea:focus {
    container carries .fit; the plain rules above keep 'fixed' untouched. */
 .tabs.fit .tab {
   flex: 0 1 auto;
-  min-width: 84px;
+  /* The floor is where a squeezed tab settles, so it has to hold every fixed
+     part — the padding, the 13px icon, the hover-open ✕ — and still leave a
+     run of text. At 84px the ✕ alone crowded the name down to a letter. */
+  min-width: 110px;
   overflow: hidden;
+}
+/* A repo chip squeezed inside its group keeps the tighter floor: the group
+   scrolls its chips, so one only needs the icon, the ✕ and a few letters,
+   and the smaller floor keeps more chips on screen at once. */
+.tabs.fit .tab.in-group {
+  min-width: 84px;
 }
 .tabs.fit .tab-name {
   flex: 0 1 auto;
   min-width: 0;
 }
+/* Flex spreads shrinkage across every item in proportion to its width, so an
+   unprotected icon and ✕ were crushed down right along with the name — the
+   one part that is meant to give. Fixed-size parts sit out the squeeze in
+   both modes: fixed-mode groups compress their chips the same way. */
+.tab > svg,
+.tab-close,
+.tab-group-sync {
+  flex: none;
+}
 /* Groups and folders compress like any tab, but instead of clipping their
    tabs away they scroll them inside themselves — every repo stays reachable
-   and the chip stays pinned to the leading edge. The 84px floor matches a
-   plain tab's so squeeze is shared evenly across the strip. */
+   and the chip stays pinned to the leading edge. Their floor sits below a
+   plain tab's: a squeezed group copes by scrolling, so a wider floor would
+   only push more chips out of sight behind the scroll. */
 .tabs.fit .tab-group-wrap,
 .tabs.fit .tab-folder {
   flex: 0 1 auto;
@@ -279,9 +298,6 @@ textarea:focus {
   position: sticky;
   inset-inline-start: 0;
   z-index: 1;
-}
-.tabs.fit .tab-add {
-  flex: none;
 }
 
 /* Larger than the 13px folder icon it replaces: a picture needs the room to be
@@ -417,6 +433,9 @@ textarea:focus {
   align-items: center;
   justify-content: center;
   align-self: flex-end;
+  /* A fixed control in both modes: fit mode squeezes tabs, not the + that
+     opens them. */
+  flex: none;
   margin-bottom: 3px;
   width: 26px;
   height: 26px;
@@ -438,6 +457,9 @@ textarea:focus {
   gap: 0;
   position: relative;
   -webkit-app-region: no-drag;
+  /* Fixed mode promises no tab changes width, groups included — the strip
+     scrolls. Fit mode re-enables shrinking with its own floor below. */
+  flex: none;
 }
 
 
@@ -536,6 +558,8 @@ textarea:focus {
   align-items: flex-end;
   gap: 0;
   -webkit-app-region: no-drag;
+  /* Same fixed-mode promise as the group wrap above. */
+  flex: none;
   --folder-tint: color-mix(in srgb, var(--folder-color, #6366f1) 14%, transparent);
   /* Ancestry rail. A folder underlines everything it contains — its chip, its
      repos AND its subfolders — so a nested folder physically sits on top of

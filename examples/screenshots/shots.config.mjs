@@ -129,6 +129,21 @@ export const shots = [
     recents: ['multi-remote', 'collaborators', 'reflog-recovery']
   },
   {
+    // The Open repository window's search field, mid-query. 'merge' keeps two
+    // of the six recents — matched on the name only, since the seeded paths
+    // all share /tmp/gitcito-demo/, and 'merge' is not a fragment of that.
+    out: 'open-repo-search',
+    repos: ['octopus-merge'],
+    themes: ['dark'],
+    recents: ['octopus-merge', 'merge-conflict', 'tags-and-releases', 'deep-history-monorepo', 'multi-remote', 'code-search'],
+    drive: async (page) => {
+      await page.evaluate(() => window.__shot.ui.getState().openModal({ kind: 'launcher' }))
+      await page.waitForSelector('.launcher-search-input', { timeout: 10000 })
+      await page.fill('.launcher-search-input', 'merge')
+      await page.waitForTimeout(400)
+    }
+  },
+  {
     out: 'graph',
     repos: ['octopus-merge'],
     themes: ['light', 'dark']

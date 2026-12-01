@@ -6860,6 +6860,40 @@ body.col-resizing .node-ava {
   justify-content: center;
 }
 
+/* Inline-start/end so the icon and the clear button follow the writing
+   direction — the launcher window is one of the few surfaces Arabic and
+   Hebrew users reach on day one. */
+.launcher-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.launcher-search-icon {
+  position: absolute;
+  inset-inline-start: 9px;
+  color: var(--text-3);
+  pointer-events: none;
+}
+
+.launcher-search-input {
+  padding-inline-start: 28px;
+}
+
+.launcher-search-clear {
+  position: absolute;
+  inset-inline-end: 7px;
+  display: flex;
+  border: 0;
+  background: transparent;
+  color: var(--text-3);
+  cursor: pointer;
+}
+
+.launcher-search-clear:hover {
+  color: var(--text-1);
+}
+
 .launcher-list {
   width: 100%;
   max-height: 260px;

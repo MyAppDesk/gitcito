@@ -2154,6 +2154,7 @@ function LauncherModal({ spec }: { spec: Extract<ModalSpec, { kind: 'launcher' }
         listTitle={listTitle}
         emptyMessage={emptyMessage}
         recentItems={recentItems}
+        searchable
       />
     </>
   )

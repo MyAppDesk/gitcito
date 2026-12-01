@@ -3,7 +3,7 @@ title: Repositories
 category: Sync & many repos
 order: 52
 summary: Every repository Gitcito knows about, open or not, in one searchable list.
-keywords: repositories registry all repos favourites starred recent scan folder browse find open manage repository management colour color section tint highlight workspaces from folders tree generate bulk import
+keywords: repositories registry all repos favourites starred recent scan folder browse find open manage repository management colour color section tint highlight workspaces from folders tree generate bulk import search filter launcher
 ---
 
 # Repositories
@@ -284,6 +284,34 @@ display names only — no tokens and no file contents. **File → Open recent**
 shows the 20 most recent, since a menu cannot scroll; the launcher scrolls
 through all of them. **Clear recent repositories** in Settings empties it on
 purpose.
+
+## Searching that list in the Open repository window
+
+An uncapped list you have to scroll is a list you stop reading, so the
+**Open repository** window — the `+` on a tab strip, <kbd>⌘T</kbd> /
+<kbd>Ctrl+T</kbd>, or **Open repository…** at the bottom of the
+[repository dropdown](repo-menu.md) — has a search field above its list. It
+appears as soon as the window has anything to search, and it narrows the list
+as you type:
+
+![The Open repository window with its search field narrowing the recent list](../screenshots/open-repo-search.webp)
+
+- Matching runs against the repository's name first and its folder path
+  second, case-insensitively, and fragments match in order — `ocr` finds
+  `octopus-merge`, `/work` finds every repository under `work`.
+- The list keeps its recent-first order while it narrows. It is a filter, not
+  a ranker: what you used a minute ago stays on top of the results.
+- <kbd>Enter</kbd> opens the top match, <kbd>Esc</kbd> clears the field first
+  and closes the window the second time you press it.
+- In the window's group variant (**Manage — a group**) the same field also
+  covers the group's own repositories, and <kbd>Enter</kbd> adds the top match
+  that is not already in the group. Reordering by drag waits until the field
+  is empty, since drop targets are hidden while a filter is active.
+
+What it does not do: it does not search the registry behind this page's
+**Recent** section — that one has the field at the top of this page — and it
+does not reach outside the recent list. Nothing is opened from disk just
+because it matched.
 
 The **Recent** section on this page is a different list: every repository the
 registry has recorded you opening. Forgetting a repository here

@@ -30,6 +30,11 @@ repository until you ask for it.
 - A single folder that is not a Git repository yet still opens, offering to
   initialise it.
 
+The **Open repository** window (the `+` on a tab strip, or <kbd>⌘T</kbd> /
+<kbd>Ctrl+T</kbd>) lists every repository you opened recently and narrows
+that list as you type — name or folder path, <kbd>Enter</kbd> opens the top
+match. [How the search matches](repositories.md#searching-that-list-in-the-open-repository-window).
+
 ## The three panes
 
 | Pane | What it holds |

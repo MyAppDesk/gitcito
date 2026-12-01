@@ -1,10 +1,11 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { FolderGit2, Download, Plus, X, Pencil, GripVertical } from 'lucide-react'
+import { FolderGit2, Download, Plus, X, Pencil, GripVertical, Search } from 'lucide-react'
 import { useSettingsStore } from '../stores/settings'
 import { useUIStore } from '../stores/ui'
-import { useT } from '../i18n'
+import { useT, interp } from '../i18n'
 import { confirmRemoveRecentRepo, repositoryMenuItems } from '../lib/repositoryMenuItems'
+import { filterLauncherItems } from '../lib/launcherSearch'
 import { chooseRepositories } from '../openRepositories'
 import { startAddFromFolder } from '../addFromFolder'
 import gitcitoLaunch from '../assets/gitcito-launch.png'
@@ -132,7 +133,8 @@ export function LauncherPanel({
   items,
   listTitle,
   emptyMessage,
-  recentItems
+  recentItems,
+  searchable = false
 }: {
   onOpen: () => void
   onClone: () => void
@@ -144,10 +146,15 @@ export function LauncherPanel({
   listTitle?: string
   emptyMessage?: string
   recentItems?: LauncherItem[]
+  /** Show the field that narrows the lists as you type. The Open repository
+   *  window wants it — its recents list is uncapped; the welcome card stays
+   *  without, its list is the two or three things you opened last. */
+  searchable?: boolean
 }): React.JSX.Element {
   const t = useT()
   const [renamingPath, setRenamingPath] = useState<string | null>(null)
   const [renameVal, setRenameVal] = useState('')
+  const [query, setQuery] = useState('')
 
   const startRename = (item: LauncherItem): void => {
     setRenamingPath(item.path)
@@ -167,6 +174,12 @@ export function LauncherPanel({
     onConfirmRename: confirmRename,
     onCancelRename: () => setRenamingPath(null)
   }
+
+  const anyQuery = query.trim() !== ''
+  const shownItems = anyQuery ? filterLauncherItems(items, query) : items
+  const shownRecent =
+    recentItems === undefined || !anyQuery ? recentItems : filterLauncherItems(recentItems, query)
+  const noMatch = anyQuery && shownItems.length === 0 && (shownRecent?.length ?? 0) === 0
 
   return (
     <div className="launcher-panel">
@@ -192,20 +205,62 @@ export function LauncherPanel({
           <Plus size={14} /> Create group
         </button>
       )}
-      {(items.length > 0 || emptyMessage !== undefined) && (
+      {searchable && (items.length > 0 || (recentItems?.length ?? 0) > 0) && (
+        <div className="launcher-search">
+          <Search size={13} className="launcher-search-icon" />
+          <input
+            autoFocus
+            className="modal-input launcher-search-input"
+            value={query}
+            placeholder={t('repos.search')}
+            aria-label={t('repos.search')}
+            spellCheck={false}
+            onChange={(e) => setQuery(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === 'Escape' && query) {
+                // The first Escape clears the field; the next one closes the window.
+                e.stopPropagation()
+                setQuery('')
+              } else if (e.key === 'Enter' && anyQuery) {
+                // In the group variant the group's own rows are manage-only, so
+                // Enter takes the first row that can actually be acted on.
+                const first =
+                  shownItems.find((i) => i.onSelect) ?? shownRecent?.find((i) => i.onSelect)
+                first?.onSelect?.()
+              }
+            }}
+          />
+          {query && (
+            <button className="launcher-search-clear" onClick={() => setQuery('')}>
+              <X size={12} />
+            </button>
+          )}
+        </div>
+      )}
+      {noMatch ? (
+        <div className="launcher-list">
+          <div className="launcher-empty">{interp(t('repos.noMatchesFor'), { query })}</div>
+        </div>
+      ) : (
         <>
-          {emptyMessage && items.length === 0 ? (
+          {shownItems.length > 0 ? (
+            <ItemList
+              items={shownItems}
+              title={listTitle}
+              // Drop targets hide while a filter is active, so reordering waits for it to clear.
+              onReorder={anyQuery ? undefined : onReorder}
+              {...listProps}
+            />
+          ) : !anyQuery && emptyMessage && items.length === 0 ? (
             <div className="launcher-list">
               {listTitle && <div className="recent-title">{listTitle}</div>}
               <div className="launcher-empty">{emptyMessage}</div>
             </div>
-          ) : (
-            <ItemList items={items} title={listTitle} onReorder={onReorder} {...listProps} />
+          ) : null}
+          {shownRecent && shownRecent.length > 0 && (
+            <ItemList items={shownRecent} title="RECENT" {...listProps} />
           )}
         </>
-      )}
-      {recentItems && recentItems.length > 0 && (
-        <ItemList items={recentItems} title="RECENT" {...listProps} />
       )}
     </div>
   )

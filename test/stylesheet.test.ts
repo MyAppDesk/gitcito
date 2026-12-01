@@ -24,13 +24,15 @@ describe('styles.css', () => {
   })
 
   /**
-   * The squeezed-tab contract, pinned rule by rule. Two regressions live here:
-   * flex shrink spreads across every item of a tab in proportion to its width,
-   * so an unprotected 13px icon and the hover ✕ were crushed down right along
-   * with the name; and fit mode's floor has to leave room for a run of text
-   * once the ✕ slides open, or a crowded strip shows tabs that are all icon
-   * and no label. Changing the numbers is fine — change them deliberately,
-   * with the reasoning above in mind, not by accident.
+   * The squeezed-tab contract, pinned rule by rule. Three regressions live
+   * here: flex shrink spreads across every item of a tab in proportion to
+   * its width, so an unprotected 13px icon and the hover ✕ were crushed down
+   * right along with the name; fit mode's floor has to leave room for a run
+   * of text once the ✕ slides open, or a crowded strip shows tabs that are
+   * all icon and no label; and the slack that floor leaves on a short-named
+   * tab has to land in the name, or the ✕ floats beside the text instead of
+   * pinning to the tab's right edge. Changing the numbers is fine — change
+   * them deliberately, with the reasoning above in mind, not by accident.
    */
   it('protects fixed-size tab parts and keeps a squeezed tab readable', () => {
     const css = readFileSync(join(__dirname, '../src/renderer/src/styles.css'), 'utf8')
@@ -41,6 +43,9 @@ describe('styles.css', () => {
     // A group's chips keep the tighter floor: the group scrolls them, so they
     // only need the icon, the ✕ and a few letters.
     expect(css).toMatch(/\.tabs\.fit \.tab\.in-group\s*\{[^}]*min-width: 84px/)
+    // The floor's slack lands in the name, so the ✕ opens at the tab's right
+    // edge on a short-named tab rather than floating beside the text.
+    expect(css).toMatch(/\.tabs\.fit \.tab-name\s*\{[^}]*flex: 1 1 auto/)
     // The icon, the ✕ and the group's hover buttons never join a squeeze;
     // the name is the only part that gives. All three must stay in this rule.
     expect(css).toMatch(/\.tab > svg,[^{}]*\.tab-close,[^{}]*\.tab-group-sync\s*\{[^}]*flex: none/)

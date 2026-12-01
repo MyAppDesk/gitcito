@@ -263,8 +263,12 @@ textarea:focus {
 .tabs.fit .tab.in-group {
   min-width: 84px;
 }
+/* The name also absorbs the slack the min-width floor leaves on a
+   short-named tab: growing it holds everything after the name — the status
+   dot, the page chips, the ✕ — at the tab's right edge instead of letting
+   them float beside the text. */
 .tabs.fit .tab-name {
-  flex: 0 1 auto;
+  flex: 1 1 auto;
   min-width: 0;
 }
 /* Flex spreads shrinkage across every item in proportion to its width, so an

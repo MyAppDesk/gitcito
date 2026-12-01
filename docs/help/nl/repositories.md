@@ -28,7 +28,7 @@ is een volledig antwoord op haar eigen vraag, geen plakje van één lijst.
 |---|---|
 | Open repositories | Elk tabblad in de actieve workspace op dit moment |
 | Favorieten | Gesterde repositories, over elke workspace heen |
-| Recente | Alles wat je hebt geopend, nieuwste eerst. **Zonder limiet**, in tegenstelling tot de lijst van 8 in de launcher |
+| Recente | Alles wat je hebt geopend, nieuwste eerst. **Zonder limiet**, in tegenstelling tot de lijst van 20 in de launcher |
 | Eén per opgeslagen workspace | De tabbladen van die workspace, zodat je naar een andere kunt springen zonder eerst over te schakelen |
 | Alle repositories | Elke repository die het register kent, open of niet |
 

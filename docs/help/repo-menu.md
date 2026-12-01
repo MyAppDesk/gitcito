@@ -22,6 +22,16 @@ Right-click a row (or the current-repository pill itself) for alias, worktrees,
 GitHub, terminal, reveal, editor and remove. **Open repository…** at the bottom
 opens the launcher.
 
+Below the open repositories, a **Recent** section lists the
+[recent repositories](repositories.md#recent-repositories-stay-after-you-close-them)
+that are not open in any tab. Clicking one opens it in a new tab; right-click
+offers the same actions, where remove takes it off the recent list. The section
+can be long, since the recent list has no cap, and the dropdown scrolls. Turn it
+off with **Show recent repositories in the repository dropdown** in Settings,
+next to **Clear recent repositories**.
+
+![The repository dropdown: the open repositories, then recent ones that are not open](../screenshots/repo-dropdown-recent.webp)
+
 ![Right-clicking a row in the toolbar's repository dropdown](../screenshots/repo-dropdown-context-menu.webp)
 
 ## What each action does

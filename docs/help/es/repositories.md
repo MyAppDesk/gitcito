@@ -29,7 +29,7 @@ lista única.
 |---|---|
 | Repositorios abiertos | Cada pestaña del espacio de trabajo activo ahora mismo |
 | Favoritos | Repositorios con estrella, en todos los espacios de trabajo |
-| Recientes | Todo lo que has abierto, lo más nuevo primero. **Sin tope**, a diferencia de la lista de 8 entradas del lanzador |
+| Recientes | Todo lo que has abierto, lo más nuevo primero. **Sin tope**, a diferencia de la lista de 20 entradas del lanzador |
 | Una por espacio de trabajo guardado | Las pestañas de ese espacio, para saltar a otro sin cambiarte a él antes |
 | Todos los repositorios | Cada repositorio que el registro conoce, abierto o no |
 

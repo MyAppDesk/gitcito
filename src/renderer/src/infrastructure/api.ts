@@ -166,7 +166,8 @@ import type {
   WikiProgress,
   RegistryRepo,
   RepoScanRoot,
-  RepoScanResult
+  RepoScanResult,
+  RepoDiscoverResult
 } from '../../../shared/types'
 import type {
   LocalCiStatus,
@@ -803,6 +804,7 @@ export const reposApi = {
   remember: (repoPath: string) => window.api.repos.remember(repoPath) as Promise<RegistryRepo[]>,
   forget: (repoPath: string) => window.api.repos.forget(repoPath) as Promise<RegistryRepo[]>,
   scan: (rootList: RepoScanRoot[]) => window.api.repos.scan(rootList) as Promise<RepoScanResult>,
+  discover: (root: string) => window.api.repos.discover(root) as Promise<RepoDiscoverResult>,
   locate: (oldPath: string, newPath: string) =>
     window.api.repos.locate(oldPath, newPath) as Promise<RegistryRepo[]>,
   refresh: (paths: string[]) => window.api.repos.refresh(paths) as Promise<RegistryRepo[]>

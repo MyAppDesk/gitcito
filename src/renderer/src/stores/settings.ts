@@ -39,6 +39,7 @@ import { useProfileAvatarsStore } from './profileAvatars'
 import { focusOpenRepo } from '../lib/tabLookup'
 import { planWorktreeGroup } from '../lib/worktrees'
 import { applyRepoAlias, canonicalRepoPath, migrateRepoAliases, repoDisplayName } from '../lib/repoAlias'
+import { touchRecentRepos, touchRecentReposMany } from '../lib/recentRepos'
 import { sortBookmarks } from '../lib/bookmarks'
 import { prRemoteIdentity } from '../lib/hosting'
 import { planAttach, planClose } from '../lib/tabPages'
@@ -233,6 +234,11 @@ interface SettingsState {
   /** Turn hand ordering on or off. Turning it on freezes the order currently
    *  displayed for `path`, so nothing jumps as the switch flips. */
   setTodosManualOrder(path: string, on: boolean): void
+
+  /** Move a repository to the front of the persisted recent list. */
+  noteRecentRepo(repo: RepoRef): void
+  /** Same, for several. The first ends up most recent. No-op when nothing changes. */
+  noteRecentRepos(repos: RepoRef[]): void
 
   openRepoTab(repo: RepoRef): void
   /** Open a linked worktree. When `worktreeAutoGroup` is on and its family
@@ -457,6 +463,7 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
       )
     settings.workspaces = settings.workspaces.map((w) => ({ ...w, tabs: normalizeTabs(w.tabs ?? []) }))
     settings.tabs = normalizeTabs(settings.tabs)
+    settings.recentRepos = settings.recentRepos ?? []
     set({ settings: migrateRepoAliases(settings), loaded: true })
   },
 
@@ -567,6 +574,19 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
     })
   },
 
+  noteRecentRepo: (repo) => {
+    const recentRepos = touchRecentRepos(get().settings.recentRepos, repo)
+    if (recentRepos === get().settings.recentRepos) return
+    get().update((s) => ({ ...s, recentRepos }))
+  },
+
+  noteRecentRepos: (repos) => {
+    if (repos.length === 0) return
+    const recentRepos = touchRecentReposMany(get().settings.recentRepos, repos)
+    if (recentRepos === get().settings.recentRepos) return
+    get().update((s) => ({ ...s, recentRepos }))
+  },
+
   openRepoTab: (repo) => {
     // Auto-group on: with no caller-supplied worktree hint, resolve the repo's
     // main worktree first so a linked worktree can offer to join its family
@@ -590,12 +610,12 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
     }
     leaveMission()
     get().update((s) => {
-      const open = focusOpenRepo(s.tabs, repo.path)
-      if (open) return { ...s, ...open }
       const name = repoDisplayName(repo.path, s.repoAliases, repo.name)
       const named = { ...repo, name }
+      const recentRepos = touchRecentRepos(s.recentRepos, named)
+      const open = focusOpenRepo(s.tabs, repo.path)
+      if (open) return { ...s, ...open, recentRepos }
       const tab: TabState = { id: uid(), kind: 'repo', name, repos: [named], activeRepoPath: repo.path }
-      const recentRepos = [named, ...s.recentRepos.filter((r) => r.path !== repo.path)].slice(0, 8)
       return { ...s, tabs: [...s.tabs, tab], activeTabId: tab.id, recentRepos }
     })
     // Indexing must never delay opening a tab.
@@ -647,7 +667,7 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
       if (open) return { ...s, ...open }
 
       const repo: RepoRef = { path, name: displayName }
-      const recentRepos = [repo, ...s.recentRepos.filter((r) => r.path !== path)].slice(0, 8)
+      const recentRepos = touchRecentRepos(s.recentRepos, repo)
 
       if (groupName) {
         // Same-named group already open → drop the repo into it. Otherwise
@@ -768,18 +788,19 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
   },
 
   addRepoToGroup: (tabId, repo) => {
+    // Canonical, like focusOpenRepo: `/work/app/` and `/work/app` are one repo.
+    const key = canonicalRepoPath(repo.path)
+    const same = (r: RepoRef): boolean => canonicalRepoPath(r.path) === key
     get().update((s) => {
       // Already open in another tab or group: don't list it twice, show it.
-      const elsewhere = s.tabs.find(
-        (t) => t.id !== tabId && t.kind !== 'page' && t.repos.some((r) => r.path === repo.path)
-      )
+      const elsewhere = s.tabs.find((t) => t.id !== tabId && t.kind !== 'page' && t.repos.some(same))
       if (elsewhere) return { ...s, ...focusOpenRepo(s.tabs, repo.path) }
       const named = { ...repo, name: repoDisplayName(repo.path, s.repoAliases, repo.name) }
       return {
         ...s,
-        recentRepos: [named, ...s.recentRepos.filter((r) => r.path !== repo.path)].slice(0, 8),
+        recentRepos: touchRecentRepos(s.recentRepos, named),
         tabs: s.tabs.map((t) =>
-          t.id === tabId && t.kind !== 'page' && !t.repos.some((r) => r.path === repo.path)
+          t.id === tabId && t.kind !== 'page' && !t.repos.some(same)
             ? { ...t, repos: [...t.repos, named], activeRepoPath: t.activeRepoPath ?? named.path }
             : t
         )
@@ -870,6 +891,8 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
     })),
 
   closeTab: (tabId) =>
+    // Closing a tab does not drop it from recentRepos. The recent list is how
+    // a repository stays reachable after its tab is gone.
     get().update((s) => {
       const idx = s.tabs.findIndex((t) => t.id === tabId)
       const closed = s.tabs[idx]

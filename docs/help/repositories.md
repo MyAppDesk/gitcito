@@ -28,7 +28,7 @@ of a single list.
 |---|---|
 | Open repositories | Every tab in the active workspace right now |
 | Favourites | Starred repositories, across every workspace |
-| Recent | Everything you have opened, newest first — **uncapped**, unlike the 8-entry recent list in the launcher |
+| Recent | Everything the registry recorded you opening, newest first |
 | One per saved workspace | That workspace's tabs, so you can jump into a different workspace without switching to it first |
 | All repositories | Every repository the registry knows about, open or not |
 
@@ -235,9 +235,65 @@ which kind of pull you want.
 
 ## The action bar
 
-**Open folder…**, **Clone…**, and **Add scan folder…** — three ways to bring a
-repository into Gitcito's registry, from the same page you use to find one
-that is already there.
+**Open folder…**, **Add from folder…**, **Clone…**, and **Add scan folder…** —
+ways to bring a repository into Gitcito, from the same page you use to find
+one that is already there.
+
+## Adding every repository in a folder
+
+**Open folder…** opens the folders you pick, and each one has to already be a
+repository. A parent folder such as `github`, with a repository in each child
+— or one level further down, `github/org/app` — is a different job. **Add from
+folder…** asks for that parent, lists the Git repositories it finds, and lets
+you tick the ones to keep.
+
+![Choosing which repositories inside a parent folder to add. Already added ones stay unticked](../screenshots/add-from-folder.webp)
+
+The same action is on the welcome screen, in a group's launcher, in the
+command palette, and under **File** on macOS. On the welcome screen and in a
+group's launcher the button is labelled **Add multiple**.
+
+| Control | What it does |
+|---|---|
+| Select all / Select none | Tick or clear every repository that is not already added |
+| A row | One repository. The path is the folder Gitcito will remember |
+| Already added | Greyed out and left unticked. It is already in the registry, on the recent list, or open in a tab |
+| Add | Remembers the ticked repositories and puts them on the recent list. It does not open a tab for each one |
+| Cancel | Adds nothing. Closing the folder chooser does the same |
+
+From a **group**, Add puts the ticked repositories into that group instead of
+only onto the list.
+
+The search stops at a repository, never enters dot-directories, and skips
+dependency folders such as `node_modules`. It looks **two levels** down from
+the folder you picked, not through the whole disk. A deeper tree still belongs
+to a scan folder, which indexes everything under it and can turn the first
+level into workspaces. A folder Gitcito cannot read is reported and nothing is
+added; an empty one says so and stops. Folders inside the tree that cannot be
+read are skipped, and the ones beside them are still listed.
+
+## Recent repositories stay after you close them
+
+The launcher's recent list and **File → Open recent** are the same list, stored
+with the rest of your settings (`recentRepos` in the settings file). Closing a
+tab does not remove a repository from it, and quitting the app does not
+either. Opening a repository, switching to one that is already open, or adding
+one from a folder moves it to the front. The list has **no cap**: an entry
+stays until you remove it with its ✕ or clear the list. It holds paths and
+display names only — no tokens and no file contents. **File → Open recent**
+shows the 20 most recent, since a menu cannot scroll; the launcher scrolls
+through all of them. **Clear recent repositories** in Settings empties it on
+purpose.
+
+The **Recent** section on this page is a different list: every repository the
+registry has recorded you opening. Forgetting a repository here
+removes that row, not the folder on disk, and not the launcher list until you
+clear that separately.
+
+The repository switcher (`⌘J`) still only offers repositories that are **open**.
+Its order is the order you last looked at them, and that order is filled from
+this recent list when the app starts, so a restart does not forget which open
+repository you were in last.
 
 ## WIP summary
 
@@ -256,8 +312,9 @@ standing cost.
   WIP summary off and on, to see current state.
 - **WIP summary only covers expanded sections.** A collapsed section shows no
   status at all, checked or not.
-- **A repository is only known once you have opened it, or scanned a folder
-  that contains it.** There is no way to search the filesystem from here.
+- **A repository is only known once you have opened it, added it from a
+  folder, or scanned a folder that contains it.** There is no way to search
+  the whole filesystem from here. Add from folder looks only two levels down.
 - **Building workspaces cannot be undone in one step.** Cancelling the dialog
   creates nothing, but a plan you confirmed and then regret is unwound by
   deleting the workspaces by hand.

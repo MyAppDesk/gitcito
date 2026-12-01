@@ -6,6 +6,7 @@ import { useUIStore } from '../stores/ui'
 import { useT } from '../i18n'
 import { confirmRemoveRecentRepo, repositoryMenuItems } from '../lib/repositoryMenuItems'
 import { chooseRepositories } from '../openRepositories'
+import { startAddFromFolder } from '../addFromFolder'
 import gitcitoLaunch from '../assets/gitcito-launch.png'
 
 export interface LauncherItem {
@@ -126,6 +127,7 @@ export function LauncherPanel({
   onClone,
   onCreate,
   onCreateGroup,
+  onAddFromFolder,
   onReorder,
   items,
   listTitle,
@@ -136,12 +138,14 @@ export function LauncherPanel({
   onClone: () => void
   onCreate: () => void
   onCreateGroup?: () => void
+  onAddFromFolder?: () => void
   onReorder?: (fromPath: string, toPath: string) => void
   items: LauncherItem[]
   listTitle?: string
   emptyMessage?: string
   recentItems?: LauncherItem[]
 }): React.JSX.Element {
+  const t = useT()
   const [renamingPath, setRenamingPath] = useState<string | null>(null)
   const [renameVal, setRenameVal] = useState('')
 
@@ -176,6 +180,12 @@ export function LauncherPanel({
         <button className="btn ghost" onClick={onCreate}>
           <Plus size={14} /> Create
         </button>
+        {onAddFromFolder && (
+          // The short label fits the four-button row; the full name stays as the tooltip.
+          <button className="btn ghost" title={t('repos.addFromFolder')} onClick={onAddFromFolder}>
+            <FolderGit2 size={14} /> {t('repos.addMultiple')}
+          </button>
+        )}
       </div>
       {onCreateGroup && (
         <button className="btn ghost launcher-create-group" onClick={onCreateGroup}>
@@ -247,6 +257,7 @@ export function Welcome(): React.JSX.Element {
           onClone={cloneRepo}
           onCreate={createRepo}
           onCreateGroup={createGroup}
+          onAddFromFolder={() => void startAddFromFolder()}
           items={recentItems}
           listTitle={recentItems.length > 0 ? t('welcome.recent').toUpperCase() : undefined}
         />

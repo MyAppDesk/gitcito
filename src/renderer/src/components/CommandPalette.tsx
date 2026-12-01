@@ -56,6 +56,7 @@ import {
   ListTodo
 } from 'lucide-react'
 import { useUIStore } from '../stores/ui'
+import { startAddFromFolder } from '../addFromFolder'
 import { useProblemsStore } from '../stores/problems'
 import { useRepoStore, repoActions, type RepoData } from '../stores/repo'
 import { useSettingsStore } from '../stores/settings'
@@ -196,6 +197,7 @@ export function CommandPalette(): React.JSX.Element {
     // nothing is open. Nothing in the entry depends on the active repo.
     list.push(
       { id: 'repositories', title: t('cmd.repositories'), group: 'Actions', keywords: 'repositories repos all known registry favourites recent browse find open workspace', icon: <FolderGit2 size={15} />, run: act(() => useSettingsStore.getState().openPageTab({ type: 'repositories' })) },
+      { id: 'add-from-folder', title: t('cmd.addFromFolder'), group: 'Actions', keywords: 'add folder parent import multiple repositories scan directory github', icon: <FolderGit2 size={15} />, run: act(() => void startAddFromFolder()) },
       { id: 'repo-switcher', title: t('cmd.goToRepository'), group: 'Actions', keywords: 'go to jump switch open tabs repositories quick switcher', icon: <FolderGit2 size={15} />, run: act(() => useUIStore.getState().setRepoSwitcher(true)) }
     )
 

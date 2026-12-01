@@ -7868,6 +7868,12 @@ describe('focusOpenRepo', () => {
   it('returns null for a repo that is not open', () => {
     expect(focusOpenRepo(tabs, '/r/z')).toBeNull()
   })
+  it('matches a differently spelled path and keeps the tab\'s own spelling', () => {
+    expect(focusOpenRepo(tabs, '/r/a/')?.activeTabId).toBe('a')
+    const open = focusOpenRepo(tabs, '/r/c/')
+    expect(open?.activeTabId).toBe('g')
+    expect(open?.tabs.find((t) => t.id === 'g')?.activeRepoPath).toBe('/r/c')
+  })
 })
 
 describe('pickGroupColor', () => {

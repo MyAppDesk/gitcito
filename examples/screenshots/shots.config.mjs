@@ -134,6 +134,30 @@ export const shots = [
     themes: ['light', 'dark']
   },
   {
+    out: 'add-from-folder',
+    repos: ['octopus-merge'],
+    themes: ['dark'],
+    // The folder chooser is a native dialog, so the still opens the list the
+    // chooser would have produced. Paths are a throwaway demo tree.
+    drive: async (page) => {
+      await page.evaluate(() => {
+        window.__shot.ui.getState().openModal({
+          kind: 'add-repos-from-folder',
+          root: '/demo/github',
+          rows: [
+            { path: '/demo/github/alpha', name: 'alpha', alreadyAdded: false },
+            { path: '/demo/github/beta', name: 'beta', alreadyAdded: false },
+            { path: '/demo/github/org/gamma', name: 'gamma', alreadyAdded: true },
+            { path: '/demo/github/zeta', name: 'zeta', alreadyAdded: false }
+          ],
+          onConfirm: () => {}
+        })
+      })
+      await page.waitForSelector('.add-folder-row', { timeout: 10000 })
+      await page.waitForTimeout(400)
+    }
+  },
+  {
     out: 'reset-to-commit',
     repos: ['octopus-merge'],
     themes: ['dark'],
@@ -2442,6 +2466,20 @@ export const shots = [
       await page.waitForSelector('.repo-picker-popover')
       await page.click('.repo-picker-popover .branch-picker-item', { button: 'right' })
       await page.waitForSelector('.context-menu')
+      await page.waitForTimeout(400)
+    }
+  },
+  {
+    // Toolbar repository dropdown — recent repositories that are not open,
+    // listed under the open ones.
+    out: 'repo-dropdown-recent',
+    kind: 'group',
+    repos: ['octopus-merge', 'merge-conflict'],
+    recents: ['multi-remote', 'collaborators', 'reflog-recovery', 'tags-and-releases'],
+    themes: ['dark'],
+    drive: async (page) => {
+      await page.click('.repo-pill[aria-haspopup="listbox"]')
+      await page.waitForSelector('.repo-picker-popover')
       await page.waitForTimeout(400)
     }
   },

@@ -66,6 +66,8 @@ import { cliViewAction, type CliAction } from './lib/cliView'
 import type { CliOpenPayload } from '../../shared/cli'
 import { runAppCommand } from './appCommands'
 import { chooseRepositories } from './openRepositories'
+import { startAddFromFolder } from './addFromFolder'
+import { seedMru } from './lib/repoSwitcher'
 import { useAppMenu } from './useAppMenu'
 import { trackRepoSwitch } from './lib/repoSwitch'
 
@@ -220,6 +222,7 @@ function GroupView({ tab }: { tab: GroupTab }): React.JSX.Element {
           onOpen={() => void openRepo()}
           onClone={cloneRepo}
           onCreate={createRepo}
+          onAddFromFolder={() => void startAddFromFolder({ groupId: tab.id })}
           onReorder={(from, to) => reorderReposInGroup(tab.id, from, to)}
           items={items}
           listTitle={tab.repos.length > 0 ? 'REPOSITORIES' : undefined}
@@ -752,10 +755,25 @@ export default function App(): React.JSX.Element {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [settings.activeTabId, settings.activeWorkspaceId])
 
-  // The Cmd/Ctrl+J switcher lists repositories by when you last looked at them.
+  // The switcher's order is session-only, so seed it from the persisted recent
+  // list once settings have loaded. Looking at a repository also records it
+  // there, which is what keeps Recent after the tab is closed or the app quits.
   useEffect(() => {
-    if (activeRepoPath) useUIStore.getState().touchRepoMru(activeRepoPath)
-  }, [activeRepoPath])
+    if (!settingsLoaded) return
+    const ui = useUIStore.getState()
+    const persisted = useSettingsStore.getState().settings.recentRepos.map((r) => r.path)
+    const seeded = seedMru(ui.repoMru, persisted)
+    if (seeded !== ui.repoMru) useUIStore.setState({ repoMru: seeded })
+    if (!activeRepoPath) return
+    const st = useSettingsStore.getState()
+    const tab = st.settings.tabs.find((item) => item.id === st.settings.activeTabId)
+    const ref =
+      tab && tab.kind !== 'page'
+        ? tab.repos.find((r) => canonicalRepoPath(r.path) === canonicalRepoPath(activeRepoPath))
+        : undefined
+    if (ref) st.noteRecentRepo(ref)
+    useUIStore.getState().touchRepoMru(activeRepoPath)
+  }, [settingsLoaded, activeRepoPath])
 
   useEffect(() => {
     if (!activeRepoPath) return

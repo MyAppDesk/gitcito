@@ -191,6 +191,7 @@ interface PreloadApi {
     remember(repoPath: string): Promise<unknown>
     forget(repoPath: string): Promise<unknown>
     scan(rootList: unknown): Promise<unknown>
+    discover(root: string): Promise<unknown>
     locate(oldPath: string, newPath: string): Promise<unknown>
     refresh(paths: string[]): Promise<unknown>
   }

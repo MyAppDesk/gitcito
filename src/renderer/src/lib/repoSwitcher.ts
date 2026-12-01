@@ -30,6 +30,16 @@ export function touchMru(mru: string[], path: string): string[] {
 }
 
 /**
+ * Fill an empty session list from the persisted recent paths. A session that
+ * already has an order is left alone — it is newer than what was saved at
+ * the last quit.
+ */
+export function seedMru(mru: string[], persisted: string[]): string[] {
+  if (mru.length > 0 || persisted.length === 0) return mru
+  return persisted.slice(0, MRU_LIMIT)
+}
+
+/**
  * Every open repository, across repository and group tabs. Others come first —
  * recently used ones in that order, the rest in tab order — and the current one
  * last, so the list never looks as if something is missing.

@@ -29,7 +29,7 @@ liste.
 |---|---|
 | Dépôts ouverts | Chaque onglet de l'espace de travail actif en ce moment |
 | Favoris | Dépôts étoilés, dans tous les espaces de travail |
-| Récents | Tout ce que vous avez ouvert, le plus récent d'abord. **Sans plafond**, contrairement à la liste de 8 entrées du lanceur |
+| Récents | Tout ce que vous avez ouvert, le plus récent d'abord. **Sans plafond**, contrairement à la liste de 20 entrées du lanceur |
 | Une par espace de travail enregistré | Les onglets de cet espace, pour y sauter sans y basculer d'abord |
 | Tous les dépôts | Chaque dépôt que le registre connaît, ouvert ou non |
 

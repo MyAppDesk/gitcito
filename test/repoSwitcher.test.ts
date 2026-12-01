@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { filterSwitcher, switcherEntries, touchMru } from '../src/renderer/src/lib/repoSwitcher'
+import { filterSwitcher, seedMru, switcherEntries, touchMru } from '../src/renderer/src/lib/repoSwitcher'
 import type { TabState } from '../src/shared/types'
 
 const repoTab = (id: string, path: string): TabState => ({
@@ -61,5 +61,13 @@ describe('repository switcher', () => {
     expect(touchMru(['/a', '/b', '/c'], '/c')).toEqual(['/c', '/a', '/b'])
     const same = ['/a', '/b']
     expect(touchMru(same, '/a')).toBe(same)
+  })
+
+  it('seeds an empty session from the persisted recent list and leaves a live one alone', () => {
+    expect(seedMru([], ['/a', '/b'])).toEqual(['/a', '/b'])
+    const live = ['/now']
+    expect(seedMru(live, ['/a'])).toBe(live)
+    const empty = [] as string[]
+    expect(seedMru(empty, [])).toBe(empty)
   })
 })

@@ -48,7 +48,7 @@ export interface MenuContext {
 }
 
 /** How many entries the "Open recent" submenu shows before it stops being a menu. */
-const RECENT_LIMIT = 10
+const RECENT_LIMIT = 20
 
 const SEP: MenuSpecItem = { type: 'separator' }
 
@@ -98,6 +98,7 @@ export function buildMenuSpec(ctx: MenuContext, t: (key: TranslationKey) => stri
     submenu: [
       bound('new-tab', t('sc.newTab'), 'mod+t'),
       bound('open-repository', t('sc.openRepository'), b['open-repository']),
+      { id: 'add-from-folder', label: t('menu.addFromFolder') },
       { id: 'clone', label: t('clone.title') },
       {
         label: t('menu.openRecent'),

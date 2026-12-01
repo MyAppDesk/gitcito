@@ -715,6 +715,17 @@ async function linkedWorktreeGitDir(repoPath: string, worktreePath: string): Pro
   return null
 }
 
+/** Whether the admin dir's `gitdir` file names this worktree's `.git`. */
+async function adminPointsAt(adminDir: string, gitFile: string): Promise<boolean> {
+  try {
+    const pointer = (await readFile(join(adminDir, 'gitdir'), 'utf-8')).trim()
+    const abs = await realpath(pointer).catch(() => resolvePath(pointer))
+    return abs === (await realpath(gitFile).catch(() => gitFile))
+  } catch {
+    return false
+  }
+}
+
 /** Rewrite a fresh worktree's `.git` file so its `gitdir:` line is relative
  *  to the worktree root. `git worktree add` stamps the absolute drive-letter
  *  path (`gitdir: E:/repo/.git/worktrees/x`), which shells that don't speak
@@ -732,12 +743,11 @@ async function makeWorktreeGitfilePortable(worktreePath: string, repoPath?: stri
     // Git stamps the realpath, so relativise from the realpath too: through a
     // symlink (macOS /var → /private/var) the hops would otherwise miss by one.
     const root = await realpath(worktreePath)
-    let gitDir: string | null
-    try {
-      gitDir = await realpath(resolvePath(root, m[1].trim()))
-    } catch {
-      gitDir = repoPath ? await linkedWorktreeGitDir(repoPath, worktreePath) : null
-    }
+    let gitDir = await realpath(resolvePath(root, m[1].trim())).catch(() => null)
+    // A stale relative pointer can still land on an existing directory — some
+    // other worktree's admin dir. Trust it only if its back-pointer names us.
+    if (gitDir && repoPath && !(await adminPointsAt(gitDir, join(root, '.git')))) gitDir = null
+    if (!gitDir && repoPath) gitDir = await linkedWorktreeGitDir(repoPath, worktreePath)
     if (!gitDir) return
     const rel = relative(root, gitDir).split(sep).join('/')
     if (!rel || isAbsolute(rel)) return // cross-drive or unresolved — keep git's

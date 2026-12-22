@@ -13,7 +13,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-latest, windows-latest, ubuntu-latest]
+        # Build node-pty and the Linux packages on their target architecture.
+        os: [macos-latest, windows-latest, ubuntu-latest, ubuntu-24.04-arm]
 
     runs-on: ${{ matrix.os }}
 
@@ -34,6 +35,15 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
+
+      # electron-builder 24 bundles an x86-only FPM for Linux. Use the
+      # runner's Ruby for the ARM64 deb and leave the x64 toolchain alone.
+      - name: Install native FPM
+        if: runner.os == 'Linux' && runner.arch == 'ARM64'
+        run: |
+          gem install --user-install --no-document --bindir "$RUNNER_TEMP/fpm-bin" fpm -v 1.17.0
+          echo "$RUNNER_TEMP/fpm-bin" >> "$GITHUB_PATH"
+          echo "USE_SYSTEM_FPM=true" >> "$GITHUB_ENV"
 
       # electron-builder 24.13.3 creates a temp keychain with a random
       # password, then calls `security set-key-partition-list -k` with the
@@ -94,7 +104,19 @@ jobs:
           CSC_IDENTITY_AUTO_DISCOVERY: false
         run: npm run release
 
-  # Flip the draft release to published, but ONLY after all three build jobs
+      - name: Verify Linux ARM64 packages and update feed
+        if: runner.os == 'Linux' && runner.arch == 'ARM64'
+        working-directory: dist
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          deb="gitcito_${version}_arm64.deb"
+          appimage="Gitcito-${version}-arm64.AppImage"
+          test "$(dpkg-deb -f "$deb" Architecture)" = arm64
+          readelf -h "$appimage" | grep -q 'Machine:.*AArch64'
+          grep -Fq "url: $deb" latest-linux-arm64.yml
+          grep -Fq "url: $appimage" latest-linux-arm64.yml
+
+  # Flip the draft release to published, but ONLY after all matrix jobs
   # succeed. If any OS build fails, this job is skipped and the release stays a
   # hidden draft (no half-uploaded release ever goes public).
   publish:

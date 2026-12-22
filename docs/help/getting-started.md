@@ -13,6 +13,16 @@ repository until you ask for it.
 
 ![A freshly opened repository with no commits yet](../screenshots/empty-repo.webp)
 
+## Install on Linux
+
+Run `uname -m` to pick the right download from
+[Releases](https://github.com/MyAppDesk/gitcito/releases/latest).
+
+| Output | Debian or Ubuntu | AppImage |
+|---|---|---|
+| `aarch64` | `gitcito_<version>_arm64.deb` | `Gitcito-<version>-arm64.AppImage` |
+| `x86_64` | `gitcito_<version>_amd64.deb` | `Gitcito-<version>.AppImage` |
+
 ## Open a repository
 
 - **Drag a folder** onto the window, or use **Open repository** on the welcome

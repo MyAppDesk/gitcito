@@ -35,6 +35,9 @@ Grab the latest build from **[gitcito's site](https://myappdesk.github.io/gitcit
 or **[Releases](https://github.com/MyAppDesk/gitcito/releases)** — the macOS build
 is signed and notarised.
 
+On Linux, [choose the AppImage or Debian package for your CPU](docs/help/getting-started.md#install-on-linux)
+(x86-64 or ARM64).
+
 Then, optionally, open repositories from your terminal:
 
 ```sh

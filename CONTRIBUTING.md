@@ -7,6 +7,23 @@ npm install
 npm run dev
 ```
 
+### Packaging on Linux ARM64
+
+Build on an ARM64 host so the integrated terminal's native module matches
+Electron. The bundled FPM executable is x86-only. With Ruby and RubyGems
+installed, run these commands from a fresh checkout on Ubuntu 24.04 ARM64.
+
+```bash
+npm ci
+gem install --user-install --no-document fpm -v 1.17.0
+export PATH="$(ruby -r rubygems -e 'puts Gem.user_dir')/bin:$PATH"
+npm run build
+USE_SYSTEM_FPM=true npm run dist:linux -- --publish never
+```
+
+The release workflow uses the same native build. Look in `dist/` for the
+`_arm64.deb`, `-arm64.AppImage` and `latest-linux-arm64.yml` update feed.
+
 ## Commit messages
 
 This project follows [Conventional Commits](https://www.conventionalcommits.org/).

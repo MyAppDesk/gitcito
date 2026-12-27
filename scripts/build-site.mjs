@@ -305,6 +305,7 @@ ${nav(depth, locale)}
 <main>
   <section class="hero">
     <img class="hero-mark" src="${base}assets/gitcito-mark.png" alt="" width="86" height="86" />
+    <p class="newer"><a href="https://www.myappdesk.dev/gitcito">Gitcito 5 is out: new, faster and cleaner →</a></p>
     <h1>${t('hero.title')}</h1>
     <p class="lede">${t('hero.lede')}</p>
     <div class="cta">
@@ -530,6 +531,7 @@ img { max-width: 100%; }
 /* hero */
 .hero { max-width: 1000px; margin: 0 auto; padding: 74px 26px 40px; text-align: center; }
 .hero-mark { margin-bottom: 18px; }
+.newer a { display: inline-block; margin-bottom: 18px; padding: 8px 18px; border: 1px solid currentColor; border-radius: 99px; font-weight: 600; }
 .hero h1 { margin: 0 0 14px; font-size: clamp(32px, 5.6vw, 56px); line-height: 1.1; letter-spacing: -0.02em; }
 .hero h1 em {
   font-style: normal;

@@ -4,34 +4,46 @@
 
 # Gitcito
 
-**A fully vibe-coded Git client. Free.**
+**There is a new Gitcito: faster, cleaner and written from scratch.**
 
-_The whole of git — graph, staging by line, rebase, worktrees, submodules, LFS — with a UI that shows you git instead of hiding it._
+<a href="https://www.myappdesk.dev/gitcito"><img src="docs/gitcito-5.webp" alt="Gitcito 5: one window with your repositories, branches, commits and changes" width="820" /></a>
 
-[![Release](https://img.shields.io/github/v/release/MyAppDesk/gitcito?style=flat-square&color=6366f1)](https://github.com/MyAppDesk/gitcito/releases)
-[![License](https://img.shields.io/badge/license-MIT-6366f1?style=flat-square)](LICENSE)
-![Platforms](https://img.shields.io/badge/macOS%20·%20Windows%20·%20Linux-6366f1?style=flat-square)
-[![Sponsor](https://img.shields.io/badge/sponsor-💜-ec4899?style=flat-square)](https://github.com/sponsors/cgutierr-zgz)
+### [Get Gitcito 5](https://www.myappdesk.dev/gitcito)
 
-<img src="docs/screenshots/graph-dark.webp" alt="Gitcito's commit graph" width="820" />
+For Mac, Windows and Linux. Free for public and local repositories.<br>
+$49 once for private ones, with every update included.
 
 </div>
 
 ---
 
-> [!WARNING]
-> **Honest disclaimer.** Gitcito is young. **GitHub** is the battle-tested path:
-> issues, milestones, notifications, inline CI and project fields are
-> GitHub-only. **GitLab** (gitlab.com) now gets the full PR detail screen too —
-> review, comment, approve and merge. Bitbucket and Azure DevOps can **list and
-> create** PRs/MRs, but their detail/review/merge screens are not built yet.
-> OpenAI and Anthropic each speak their own API; the remaining AI providers use
-> an OpenAI-compatible call shape and are unverified. If it breaks: well, **it
-> works on my machine**. PRs welcome. 💜
+## This repository
 
-## Install
+This is Gitcito 4, the version before it. It is finished: the repository is
+archived, so there will be no new versions, and issues and pull requests are closed.
 
-Grab the latest build from **[gitcito's site](https://myappdesk.github.io/gitcito/)**
+The code is yours. It is under the [MIT license](LICENSE), so you can fork it, change it
+and build your own client with it. The last version still works, it is still free, and you
+can have it installed next to Gitcito 5.
+
+Thank you to [everyone who worked on it](https://github.com/MyAppDesk/gitcito/graphs/contributors).
+
+If you contributed code here, a Gitcito 5 license is on us. If you have not received yours,
+write to [team@myappdesk.dev](mailto:team@myappdesk.dev) with your GitHub username.
+
+<div align="center">
+
+[![Release](https://img.shields.io/github/v/release/MyAppDesk/gitcito?style=flat-square&color=6366f1)](https://github.com/MyAppDesk/gitcito/releases)
+[![License](https://img.shields.io/badge/license-MIT-6366f1?style=flat-square)](LICENSE)
+![Platforms](https://img.shields.io/badge/macOS%20·%20Windows%20·%20Linux-6366f1?style=flat-square)
+
+<img src="docs/screenshots/graph-dark.webp" alt="The commit graph of Gitcito 4" width="820" />
+
+</div>
+
+## Install Gitcito 4
+
+Grab the last build from **[gitcito's site](https://myappdesk.github.io/gitcito/)**
 or **[Releases](https://github.com/MyAppDesk/gitcito/releases)** — the macOS build
 is signed and notarised.
 
@@ -211,28 +223,6 @@ teammate imports — no server in between.
 status bar, or `⌘K` → *Help*. It is the same Markdown you can
 [read right here in the repository](docs/help/getting-started.md), offline and
 versioned with the code.
-
-Contributions welcome — **[CONTRIBUTING.md](CONTRIBUTING.md)** has the working
-agreement: commit format, the translation rule, the test fixtures, and when a
-change has to update the handbook.
-
-## What's next
-
-**[ROADMAP.md](ROADMAP.md)** — what might come next, what it would cost, and what
-is deliberately out of scope. Ideas welcome as
-[issues](https://github.com/MyAppDesk/gitcito/issues).
-
-## Sponsor this project
-
-Gitcito is free, MIT-licensed and has no backend, no telemetry and nothing to
-upsell — so there is nothing to buy. If it saves you an afternoon of `git reflog`,
-you can pay for the next one instead:
-
-**[💜 Sponsor on GitHub](https://github.com/sponsors/cgutierr-zgz)**
-
-Sponsorship funds the Apple Developer certificate the signed macOS builds need,
-the time that goes into the handbook, and the translations. Not sponsoring costs
-you nothing — bug reports, issues and pull requests are worth as much.
 
 ## License
 
